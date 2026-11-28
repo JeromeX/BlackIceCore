@@ -4,7 +4,7 @@
 
 **Professionelle Datenträger-, Partitions- und Image-Verwaltung für den privaten Gebrauch.**
 
-![Version](https://img.shields.io/badge/Version-1.10.43-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.44-087BC1)
 ![Technologie](https://img.shields.io/badge/.NET-10-512BD4)
 ![Oberfläche](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![Lizenz](https://img.shields.io/badge/Lizenz-Nur%20Privatnutzung-B42339)
@@ -17,16 +17,20 @@ BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, L
 > [!CAUTION]
 > **Benutzung auf eigene Gefahr!** Datenträgeroperationen können Daten unwiederbringlich zerstören oder ein Betriebssystem unbrauchbar machen. Sichere wichtige Daten vor Änderungen auf einem anderen physischen Datenträger. Prüfe jedes Ziel sorgfältig. Nicht abbrechbare Vorgänge dürfen nicht durch Ausschalten oder Entfernen des Mediums unterbrochen werden.
 
-## Neu in 1.10.43
+## Neu in 1.10.44
 
-- Überarbeiteter BIC-Lesevorgang: automatisches Vorauslesen deaktiviert, letzte Datenblöcke ohne künstliche Auffüllung.
+- Automatische Laufwerksaktualisierung unter Windows beim Ein- und Ausstecken.
+- Gerätewechsel während aktiver Vorgänge werden nach deren Abschluss verarbeitet; die Zielauswahl wird aus Sicherheitsgründen zurückgesetzt.
+- Der Hinweis „Vorgang läuft“ bleibt oberhalb des weichgezeichneten, gesperrten Hintergrunds scharf und lesbar.
+- Integriertes Handbuch aktualisiert.
+- Bisherige BIC-Verbesserungen (1.10.43): automatisches Vorauslesen deaktiviert, letzte Datenblöcke ohne künstliche Auffüllung.
 - BIC-Schreibpuffer werden regelmäßig geleert (alle 64 MiB); die SHA-256-Verifizierung bleibt aktiv.
 - Leseverhalten des schreibgeschützten Oberflächentests überarbeitet.
 - Seit 1.10.41 sperren aktive Vorgänge das Hauptfenster und das reguläre Schließen; unterstützte Abbruchfunktionen bleiben verfügbar.
 - Seit 1.10.42 wird der gesperrte Hintergrund weichgezeichnet und abgedunkelt.
 - Direkte BIC-Erstellung am Sicherungsziel und detaillierte E/A-Diagnose bleiben erhalten.
 
-**Prüfstatus:** Windows-Build und Laufzeittests von 1.10.43 stehen noch aus. Ob der gemeldete E/A-Fehler am Datenträgerende behoben ist, wurde noch nicht bestätigt. Hardwarefehler bleiben möglich.
+**Prüfstatus:** Windows-Build und Laufzeittests von 1.10.44 stehen noch aus. Ob der gemeldete E/A-Fehler am Datenträgerende behoben ist, wurde noch nicht bestätigt. Hardwarefehler bleiben möglich.
 
 Die Versionsangabe bezeichnet den aktuellen Entwicklungsstand. Verfügbare Downloads und deren Prüfstatus sind den jeweiligen [Releases](../../releases) zu entnehmen.
 
@@ -75,7 +79,7 @@ Die tatsächliche Verfügbarkeit hängt vom Betriebssystem, dem Dateisystem, dem
 - **Unterer Volumebereich:** Ein- und ausklappbare Tabelle für Volumes und Dateisysteme mit verstellbarer Höhe.
 - **Dialoge:** Grafische Zielinformationen, Sicherheitswarnungen, animierte Aktivitätsanzeigen und Ergebnisdarstellung.
 
-Fensterpositionen, Fenstergrößen und Bereichsmaße werden lokal gespeichert. Dialoge berücksichtigen den verfügbaren Bildschirmbereich. Seit Version 1.10.39 werden das vergrößerte Fortschrittsfenster und der Start-Sicherheitshinweis stets auf dem Monitor des Hauptfensters zentriert; ihre gespeicherten Positionen werden ignoriert. Die linke Navigation passt ihre Schriftgröße an die Fenstergröße an. Die Aktivitätsanimation ist von der Fortschrittsmessung getrennt und zeigt allein nicht an, wie viele Daten bereits verarbeitet wurden. Während aktiver Vorgänge wird das Hauptfenster gesperrt, weichgezeichnet und abgedunkelt. Das reguläre Schließen bleibt bis zum Abschluss oder Fehler gesperrt; unterstützte Abbruchfunktionen bleiben erreichbar.
+Fensterpositionen, Fenstergrößen und Bereichsmaße werden lokal gespeichert. Dialoge berücksichtigen den verfügbaren Bildschirmbereich. Seit Version 1.10.39 werden das vergrößerte Fortschrittsfenster und der Start-Sicherheitshinweis stets auf dem Monitor des Hauptfensters zentriert; ihre gespeicherten Positionen werden ignoriert. Die linke Navigation passt ihre Schriftgröße an die Fenstergröße an. Die Aktivitätsanimation ist von der Fortschrittsmessung getrennt und zeigt allein nicht an, wie viele Daten bereits verarbeitet wurden. Während aktiver Vorgänge wird das Hauptfenster gesperrt, weichgezeichnet und abgedunkelt. Das reguläre Schließen bleibt bis zum Abschluss oder Fehler gesperrt; unterstützte Abbruchfunktionen bleiben erreichbar. Der Sperrhinweis wird separat von der Weichzeichnung dargestellt und bleibt dadurch lesbar.
 
 ## Erste Schritte
 
@@ -85,7 +89,7 @@ Fensterpositionen, Fenstergrößen und Bereichsmaße werden lokal gespeichert. D
 4. Wähle Deutsch oder Englisch und prüfe die erkannten Datenträger in der Übersicht.
 5. Markiere das gewünschte Laufwerk oder eine Partition. Eine Auswahl allein verändert keine Daten.
 
-Mit **Neu laden** wird die Bestandsaufnahme aktualisiert. Bei eingeschränkter Erkennung kann die Anwendung nur eingebundene Volumes anzeigen; physische Schreibaktionen können dann nicht verfügbar sein.
+Mit **Neu laden** wird die Bestandsaufnahme aktualisiert. Unter Windows wird die Laufwerksübersicht auch beim Ein- und Ausstecken automatisch aktualisiert. Bei laufenden Aktionen wird die Aktualisierung bis zu deren Abschluss verschoben. Nach einem Gerätewechsel wird die Zielauswahl zurückgesetzt; das gewünschte Laufwerk muss erneut geprüft und ausgewählt werden. Bei eingeschränkter Erkennung kann die Anwendung nur eingebundene Volumes anzeigen; physische Schreibaktionen können dann nicht verfügbar sein.
 
 ## Partitionen und Dateisysteme
 

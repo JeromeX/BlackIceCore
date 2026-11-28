@@ -4,7 +4,7 @@
 
 **English** · [Deutsch](README.de.md)
 
-![Version](https://img.shields.io/badge/Version-1.10.39-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.40-087BC1)
 ![Technology](https://img.shields.io/badge/.NET-10-512BD4)
 ![Interface](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![License](https://img.shields.io/badge/License-Private%20Use%20Only-B42339)
@@ -17,13 +17,15 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 > [!CAUTION]
 > **Use at your own risk.** Storage operations may permanently destroy data or render an operating system unusable. Back up important files on a separate physical disk and carefully verify every target. Do not interrupt non-cancellable operations by powering off or removing the device.
 
-## What's new in 1.10.39
+## What's new in 1.10.40
 
-- Larger animated progress dialogs with improved typography.
-- The startup safety notice and general progress dialog always open centered on the monitor containing the main window.
-- Dialog sizes adapt to the available screen area and DPI scaling.
-- Other windows retain their saved layouts.
-- Recent versions also introduced adaptive sidebar typography, improved BIC archive preflight checks and an additional human-readable archive report.
+- BIC backup data is written directly to the backup destination, eliminating the separate temporary raw payload file.
+- SHA-256 payload verification before ZIP packaging.
+- More detailed I/O errors with processing stage, byte position and error code.
+- Corrected backup progress reporting and updated integrated manual.
+- The larger, centered progress and startup dialogs introduced in 1.10.39 remain available.
+
+**Validation status:** Windows build and runtime testing of 1.10.40 are pending. Hardware-related I/O failures remain possible.
 
 The version badge identifies the current development version. See [Releases](../../releases) for published downloads and their validation status.
 
@@ -180,7 +182,7 @@ The report describes the inventory before backup, not measured post-restore usag
 
 ### File format and integrity
 
-Format version 1 uses the `BICORE01` identifier, a JSON header and unchanged sector data. SHA-256 provides payload integrity checking. The payload checksum is recalculated before restoration, and written data is read back for verification.
+Format version 1 uses the `BICORE01` identifier, a JSON header and unchanged sector data. SHA-256 provides payload integrity checking. Since 1.10.40, the payload is also verified before ZIP packaging. The payload checksum is recalculated before restoration, and written data is read back for verification.
 
 A checksum is not a digital signature and does not authenticate the origin of an archive.
 
@@ -188,7 +190,7 @@ A checksum is not a digital signature and does not authenticate the origin of an
 
 The uncompressed payload size corresponds to the entire captured sector range. Compression efficiency varies with the contents; encrypted or already compressed data may shrink very little.
 
-Temporary payload data, the BIC image and the ZIP archive can require storage simultaneously. ZIP creation checks available destination space when possible and refuses to overwrite an existing archive. Allow sufficient free space on both temporary and backup drives. Restoring a ZIP requires temporary extraction of its BIC image.
+Since 1.10.40, backup creation writes the BIC directly to a staging location at the backup destination instead of creating a separate temporary raw payload file. The BIC and ZIP may still coexist, so sufficient free space is required. ZIP creation checks available destination space when possible and refuses to overwrite an existing archive. Restoring a ZIP requires temporary extraction of its BIC image.
 
 ### Restoration and compatibility
 
@@ -239,6 +241,7 @@ BlackIce Core is **closed-source software**. Its source code is not publicly ava
 | Missing drive | Review the inventory notice and refresh the overview |
 | Unavailable action | Check target selection, protection status, platform and displayed reason |
 | Access denied | Check required permissions and active operations |
+| BIC I/O error | Record the processing stage, byte position and error code; check the source device, connection and backup destination. Do not treat a failed backup as valid. |
 | BIC or SHA-256 error | Do not treat the archive as verified; check an independent backup |
 | Incorrect target size | Compare the image scope with actual device capacity |
 | ZIP creation failed | Check free space, destination path and any reported retained BIC file |
@@ -253,6 +256,8 @@ Boot, system, EFI, recovery and read-only areas are subject to special protectio
 Settings and operation history are stored locally. On Windows, these are located under `%LOCALAPPDATA%/BlackIceCore`. Image downloads access external providers. BIC archives and reports may contain sensitive information and must be stored securely.
 
 ## License and terms of use
+
+See the full [proprietary software license](LICENSE) (English and German).
 
 **Copyright © 2026 Malte Speck. All rights reserved.**
 

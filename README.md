@@ -4,7 +4,7 @@
 
 **English** · [Deutsch](README.de.md)
 
-![Version](https://img.shields.io/badge/Version-1.10.43-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.44-087BC1)
 ![Technology](https://img.shields.io/badge/.NET-10-512BD4)
 ![Interface](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![License](https://img.shields.io/badge/License-Private%20Use%20Only-B42339)
@@ -17,16 +17,20 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 > [!CAUTION]
 > **Use at your own risk.** Storage operations may permanently destroy data or render an operating system unusable. Back up important files on a separate physical disk and carefully verify every target. Do not interrupt non-cancellable operations by powering off or removing the device.
 
-## What's new in 1.10.43
+## What's new in 1.10.44
 
-- Revised BIC raw-device reading: automatic read-ahead disabled and final blocks processed without artificial padding.
+- Automatic drive inventory refresh on Windows when devices are connected or disconnected.
+- Device changes during an active operation are processed after the operation finishes; the target selection is reset for safety.
+- The task-in-progress notice remains sharp and readable above the blurred, locked background.
+- Updated integrated manual.
+- Previous BIC improvements (1.10.43): automatic read-ahead disabled and final blocks processed without artificial padding.
 - BIC output buffers are flushed periodically (every 64 MiB); SHA-256 verification remains active.
 - Updated read-only surface scan handling.
 - Since 1.10.41, active operations lock the main window and prevent normal window closure; supported cancellation controls remain available.
 - Since 1.10.42, the locked background is blurred and dimmed.
 - Direct BIC staging at the backup destination and detailed I/O diagnostics remain available.
 
-**Validation status:** Windows build and runtime testing of 1.10.43 are pending. The reported end-of-device I/O failure is not yet confirmed resolved; hardware errors remain possible.
+**Validation status:** Windows build and runtime testing of 1.10.44 are pending. The reported end-of-device I/O failure is not yet confirmed resolved; hardware errors remain possible.
 
 The version badge identifies the current development version. See [Releases](../../releases) for published downloads and their validation status.
 
@@ -75,7 +79,7 @@ Availability depends on the operating system, file system, detected device and p
 - **Volume drawer:** collapsible volume and file system table with adjustable height.
 - **Dialogs:** graphical target summaries, safety warnings, animated activity indicators and operation results.
 
-Window positions, sizes and panel dimensions are stored locally. The startup notice and general progress dialog are centered instead of restoring a saved position. The sidebar adapts its font size and width to the available window size. Activity animations are separate from measured progress and do not themselves indicate how much data has been processed. During active operations, the main window is locked, blurred and dimmed. Normal window closure is blocked until completion or failure; supported cancellation options remain accessible.
+Window positions, sizes and panel dimensions are stored locally. The startup notice and general progress dialog are centered instead of restoring a saved position. The sidebar adapts its font size and width to the available window size. Activity animations are separate from measured progress and do not themselves indicate how much data has been processed. During active operations, the main window is locked, blurred and dimmed. Normal window closure is blocked until completion or failure; supported cancellation options remain accessible. The task-in-progress overlay is rendered separately from the blur so its text remains readable.
 
 ## Getting started
 
@@ -85,7 +89,7 @@ Window positions, sizes and panel dimensions are stored locally. The startup not
 4. Choose English or German and review the detected storage devices.
 5. Select the required disk or partition. Selection alone does not modify data.
 
-Use **Refresh** to update the inventory. If physical disk detection is unavailable, the application may show only mounted volumes, and physical write operations may be unavailable.
+Use **Refresh** to update the inventory. On Windows, connecting or disconnecting storage devices also triggers an automatic inventory refresh. During active operations, this refresh is deferred until completion. The target selection is reset after a device change; verify and select the intended device again. If physical disk detection is unavailable, the application may show only mounted volumes, and physical write operations may be unavailable.
 
 ## Partitions and file systems
 

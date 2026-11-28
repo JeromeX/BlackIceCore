@@ -4,7 +4,7 @@
 
 **Professionelle Datenträger-, Partitions- und Image-Verwaltung für den privaten Gebrauch.**
 
-![Version](https://img.shields.io/badge/Version-1.10.40-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.43-087BC1)
 ![Technologie](https://img.shields.io/badge/.NET-10-512BD4)
 ![Oberfläche](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![Lizenz](https://img.shields.io/badge/Lizenz-Nur%20Privatnutzung-B42339)
@@ -17,15 +17,16 @@ BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, L
 > [!CAUTION]
 > **Benutzung auf eigene Gefahr!** Datenträgeroperationen können Daten unwiederbringlich zerstören oder ein Betriebssystem unbrauchbar machen. Sichere wichtige Daten vor Änderungen auf einem anderen physischen Datenträger. Prüfe jedes Ziel sorgfältig. Nicht abbrechbare Vorgänge dürfen nicht durch Ausschalten oder Entfernen des Mediums unterbrochen werden.
 
-## Neu in 1.10.40
+## Neu in 1.10.43
 
-- BIC-Sicherungsdaten werden direkt am Sicherungsziel geschrieben; die separate temporäre Rohdatendatei entfällt.
-- SHA-256-Verifizierung der Nutzdaten vor ZIP-Erstellung.
-- Detailliertere E/A-Fehlermeldungen mit Verarbeitungsschritt, Byteposition und Fehlercode.
-- Korrigierte Fortschrittsanzeige und aktualisiertes Handbuch.
-- Die größeren, zentrierten Fortschritts- und Startdialoge aus 1.10.39 bleiben erhalten.
+- Überarbeiteter BIC-Lesevorgang: automatisches Vorauslesen deaktiviert, letzte Datenblöcke ohne künstliche Auffüllung.
+- BIC-Schreibpuffer werden regelmäßig geleert (alle 64 MiB); die SHA-256-Verifizierung bleibt aktiv.
+- Leseverhalten des schreibgeschützten Oberflächentests überarbeitet.
+- Seit 1.10.41 sperren aktive Vorgänge das Hauptfenster und das reguläre Schließen; unterstützte Abbruchfunktionen bleiben verfügbar.
+- Seit 1.10.42 wird der gesperrte Hintergrund weichgezeichnet und abgedunkelt.
+- Direkte BIC-Erstellung am Sicherungsziel und detaillierte E/A-Diagnose bleiben erhalten.
 
-**Prüfstatus:** Windows-Build und Laufzeittests von 1.10.40 stehen noch aus. Hardwarebedingte E/A-Fehler bleiben möglich.
+**Prüfstatus:** Windows-Build und Laufzeittests von 1.10.43 stehen noch aus. Ob der gemeldete E/A-Fehler am Datenträgerende behoben ist, wurde noch nicht bestätigt. Hardwarefehler bleiben möglich.
 
 Die Versionsangabe bezeichnet den aktuellen Entwicklungsstand. Verfügbare Downloads und deren Prüfstatus sind den jeweiligen [Releases](../../releases) zu entnehmen.
 
@@ -74,7 +75,7 @@ Die tatsächliche Verfügbarkeit hängt vom Betriebssystem, dem Dateisystem, dem
 - **Unterer Volumebereich:** Ein- und ausklappbare Tabelle für Volumes und Dateisysteme mit verstellbarer Höhe.
 - **Dialoge:** Grafische Zielinformationen, Sicherheitswarnungen, animierte Aktivitätsanzeigen und Ergebnisdarstellung.
 
-Fensterpositionen, Fenstergrößen und Bereichsmaße werden lokal gespeichert. Dialoge berücksichtigen den verfügbaren Bildschirmbereich. Seit Version 1.10.39 werden das vergrößerte Fortschrittsfenster und der Start-Sicherheitshinweis stets auf dem Monitor des Hauptfensters zentriert; ihre gespeicherten Positionen werden ignoriert. Die linke Navigation passt ihre Schriftgröße an die Fenstergröße an. Die Aktivitätsanimation ist von der Fortschrittsmessung getrennt und zeigt allein nicht an, wie viele Daten bereits verarbeitet wurden.
+Fensterpositionen, Fenstergrößen und Bereichsmaße werden lokal gespeichert. Dialoge berücksichtigen den verfügbaren Bildschirmbereich. Seit Version 1.10.39 werden das vergrößerte Fortschrittsfenster und der Start-Sicherheitshinweis stets auf dem Monitor des Hauptfensters zentriert; ihre gespeicherten Positionen werden ignoriert. Die linke Navigation passt ihre Schriftgröße an die Fenstergröße an. Die Aktivitätsanimation ist von der Fortschrittsmessung getrennt und zeigt allein nicht an, wie viele Daten bereits verarbeitet wurden. Während aktiver Vorgänge wird das Hauptfenster gesperrt, weichgezeichnet und abgedunkelt. Das reguläre Schließen bleibt bis zum Abschluss oder Fehler gesperrt; unterstützte Abbruchfunktionen bleiben erreichbar.
 
 ## Erste Schritte
 
@@ -183,7 +184,7 @@ Meine-Sicherung.zip
 
 ### Dateiformat und Integrität
 
-Formatversion 1 verwendet die Kennung `BICORE01`, einen JSON-Header und die unveränderten Sektordaten. SHA-256 dient der Prüfung der Nutzdaten. Seit 1.10.40 werden diese zusätzlich vor der ZIP-Erstellung verifiziert. Vor der Wiederherstellung wird der Nutzdatenhash erneut berechnet; nach dem Schreiben werden die geschriebenen Daten zur Verifizierung zurückgelesen. Die Prüfsumme ist keine digitale Signatur und belegt nicht die Herkunft eines Archivs.
+Formatversion 1 verwendet die Kennung `BICORE01`, einen JSON-Header und die unveränderten Sektordaten. SHA-256 dient der Prüfung der Nutzdaten. Seit 1.10.40 werden diese zusätzlich vor der ZIP-Erstellung verifiziert. Version 1.10.43 überarbeitet den Rohdaten-Lesevorgang und leert regelmäßig den Schreibpuffer. Fehlgeschlagene Lesevorgänge dürfen nicht als erfolgreiche Sicherung gewertet werden. Vor der Wiederherstellung wird der Nutzdatenhash erneut berechnet; nach dem Schreiben werden die geschriebenen Daten zur Verifizierung zurückgelesen. Die Prüfsumme ist keine digitale Signatur und belegt nicht die Herkunft eines Archivs.
 
 ### Speicherbedarf
 

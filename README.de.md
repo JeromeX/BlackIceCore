@@ -4,7 +4,7 @@
 
 **Professionelle Datenträger-, Partitions- und Image-Verwaltung für den privaten Gebrauch.**
 
-![Version](https://img.shields.io/badge/Version-1.10.44-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.47-087BC1)
 ![Technologie](https://img.shields.io/badge/.NET-10-512BD4)
 ![Oberfläche](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![Lizenz](https://img.shields.io/badge/Lizenz-Nur%20Privatnutzung-B42339)
@@ -17,20 +17,17 @@ BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, L
 > [!CAUTION]
 > **Benutzung auf eigene Gefahr!** Datenträgeroperationen können Daten unwiederbringlich zerstören oder ein Betriebssystem unbrauchbar machen. Sichere wichtige Daten vor Änderungen auf einem anderen physischen Datenträger. Prüfe jedes Ziel sorgfältig. Nicht abbrechbare Vorgänge dürfen nicht durch Ausschalten oder Entfernen des Mediums unterbrochen werden.
 
-## Neu in 1.10.44
+## Neu in 1.10.47
 
-- Automatische Laufwerksaktualisierung unter Windows beim Ein- und Ausstecken.
-- Gerätewechsel während aktiver Vorgänge werden nach deren Abschluss verarbeitet; die Zielauswahl wird aus Sicherheitsgründen zurückgesetzt.
-- Der Hinweis „Vorgang läuft“ bleibt oberhalb des weichgezeichneten, gesperrten Hintergrunds scharf und lesbar.
-- Integriertes Handbuch aktualisiert.
-- Bisherige BIC-Verbesserungen (1.10.43): automatisches Vorauslesen deaktiviert, letzte Datenblöcke ohne künstliche Auffüllung.
-- BIC-Schreibpuffer werden regelmäßig geleert (alle 64 MiB); die SHA-256-Verifizierung bleibt aktiv.
-- Leseverhalten des schreibgeschützten Oberflächentests überarbeitet.
-- Seit 1.10.41 sperren aktive Vorgänge das Hauptfenster und das reguläre Schließen; unterstützte Abbruchfunktionen bleiben verfügbar.
-- Seit 1.10.42 wird der gesperrte Hintergrund weichgezeichnet und abgedunkelt.
-- Direkte BIC-Erstellung am Sicherungsziel und detaillierte E/A-Diagnose bleiben erhalten.
+- BIC-Wiederherstellung ganzer Datenträger auf kompatible Ziele gleicher oder größerer Kapazität; kleinere Ziele bleiben gesperrt.
+- Grafischer Vergleich von Imagegröße, Zielkapazität und verbleibendem Speicher.
+- Sektorbasierte Wiederherstellung der ursprünglichen Partitionen und Dateisysteme. GPT-Metadaten werden bei größeren Zielen angepasst; zusätzlicher Speicher bleibt nicht zugewiesen.
+- FAT (FAT16) für geeignete Windows-Volumes mit konservativer Größenbegrenzung von 2 GiB.
+- Verbesserte Behandlung leerer RAW-Datenträger bei Initialisierung, Formatierung und Löschung des gesamten Datenträgers.
+- Detailliertere Windows-Fehlermeldungen im Ergebnisdialog und Vorgangsverlauf.
+- Integriertes Handbuch aktualisiert; Integritätsprüfungen und Systemdatenträgerschutz bleiben aktiv.
 
-**Prüfstatus:** Windows-Build und Laufzeittests von 1.10.44 stehen noch aus. Ob der gemeldete E/A-Fehler am Datenträgerende behoben ist, wurde noch nicht bestätigt. Hardwarefehler bleiben möglich.
+**Prüfstatus:** Windows-Build und Laufzeittests von 1.10.47 stehen noch aus. Ob der zuvor gemeldete BIC-E/A-Fehler behoben ist, wurde noch nicht bestätigt.
 
 Die Versionsangabe bezeichnet den aktuellen Entwicklungsstand. Verfügbare Downloads und deren Prüfstatus sind den jeweiligen [Releases](../../releases) zu entnehmen.
 
@@ -101,7 +98,7 @@ Bei der Größenänderung bezeichnet die Eingabe die **Änderung** in GB, nicht 
 
 ### Formatierung
 
-Die Formatierungsfunktion legt ein neues Dateisystem an. Vorhandene Dateien gehen dabei verloren. Die Schnellformatierung unter Windows verwendet bei geeigneten eingebundenen Nicht-Systempartitionen das bestehende Dateisystem. Die Standardbezeichnung lautet `BlackIce Core`; bei kürzeren zulässigen Bezeichnungen wird `BLACKICE` verwendet.
+Die Formatierungsfunktion legt ein neues Dateisystem an. Vorhandene Dateien gehen dabei verloren. Die Schnellformatierung unter Windows verwendet bei geeigneten eingebundenen Nicht-Systempartitionen das bestehende Dateisystem. Die Standardbezeichnung lautet `BlackIce Core`; bei kürzeren zulässigen Bezeichnungen wird `BLACKICE` verwendet. Leere RAW-Datenträger können ohne unnötige vorherige Partitionslöschung initialisiert werden.
 
 ### Zusammenführen und Volume-Verwaltung
 
@@ -118,6 +115,7 @@ Quick Erase bietet eine Auswahl von 1, 3 oder 7 Überschreibdurchgängen für di
 | Dateisystem | Typischer Einsatz |
 | --- | --- |
 | NTFS | Windows, große Dateien und Windows-Dateiberechtigungen |
+| FAT (FAT16) | Geeignete kleine Windows-Volumes, in BlackIce Core bis 2 GiB |
 | FAT32 | Hohe Gerätekompatibilität; einzelne Dateien kleiner als 4 GiB |
 | exFAT | Austausch großer Dateien zwischen verschiedenen Betriebssystemen |
 | ext2/ext3/ext4, Btrfs, XFS | Linux-Dateisysteme, abhängig von verfügbaren nativen Werkzeugen |
@@ -196,7 +194,7 @@ Die unkomprimierte Nutzdatengröße entspricht der Größe des gesicherten Sekto
 
 ### Wiederherstellung und Kompatibilität
 
-Das BIC-Register unterstützt neue ZIP-Archive und ältere `.bic`-Dateien. Ganze Datenträgerabbilder erfordern eine in Byte exakt übereinstimmende Zielkapazität. Partitionsabbilder unterliegen eigenen Größen- und Geometrieanforderungen; ein größeres Ziel wird nicht automatisch erweitert. Schutzprüfungen gelten weiterhin. Die Wiederherstellung kann vorhandene Daten vollständig ersetzen und ist derzeit nicht sicher über die Oberfläche abbrechbar.
+Das BIC-Register unterstützt neue ZIP-Archive und ältere `.bic`-Dateien. Ganze Datenträgerabbilder können auf kompatible Ziele mit mindestens der ursprünglichen Imagekapazität in Byte zurückgeschrieben werden. Kleinere Ziele werden abgelehnt. Der Bestätigungsdialog stellt Imagegröße, Zielkapazität und Größendifferenz grafisch dar. Ursprüngliche Sektorinhalte, Partitionslayout und Dateisysteme werden direkt wiederhergestellt; eine separate Formatierung ist nicht erforderlich. Bei größeren GPT-Datenträgern werden GPT-Metadaten an das neue Datenträgerende angepasst. Vorhandene Partitionen werden nicht automatisch vergrößert; zusätzlicher Speicher bleibt nicht zugewiesen. Für Partitionsabbilder gelten weiterhin eigene Größen- und Geometrieanforderungen. Schutzprüfungen gelten weiterhin. Die Wiederherstellung kann vorhandene Daten vollständig ersetzen und ist derzeit nicht sicher über die Oberfläche abbrechbar.
 
 Bewahre wichtige Sicherungen zusätzlich unabhängig auf. Eine erfolgreiche Erstellung ist kein Ersatz für eine überprüfte Backup-Strategie. Bei einer fehlgeschlagenen ZIP-Erstellung kann ein erhaltenes Original-BIC gemeldet werden.
 
@@ -241,7 +239,7 @@ SHA-256 wird für ausgewählte Integritätsprüfungen eingesetzt. Zielidentität
 | Zugriff verweigert | Erforderliche Berechtigungen und laufende Vorgänge prüfen |
 | BIC-E/A-Fehler | Verarbeitungsschritt, Byteposition und Fehlercode dokumentieren; Quelle, Anschluss und Sicherungsziel prüfen. Fehlgeschlagene Sicherung nicht als gültig behandeln. |
 | BIC- oder SHA-256-Fehler | Archiv nicht als verifiziert verwenden; unabhängige Sicherung prüfen |
-| Zielgröße stimmt nicht | Image-Umfang und tatsächliche Kapazität vergleichen |
+| Zielgröße stimmt nicht | Image-Umfang, tatsächliche Kapazität in Byte und Zielkompatibilität prüfen; kleinere Ziele werden bei vollständigen Datenträgerabbildern nicht unterstützt |
 | ZIP-Erstellung fehlgeschlagen | Freien Speicher und gegebenenfalls den gemeldeten Original-BIC-Pfad prüfen |
 | Programm startet nicht | Release-Hinweise zur Laufzeit beachten und Programmversion sowie Fehlermeldung dokumentieren |
 

@@ -4,7 +4,7 @@
 
 **English** · [Deutsch](README.de.md)
 
-![Version](https://img.shields.io/badge/Version-1.10.44-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.47-087BC1)
 ![Technology](https://img.shields.io/badge/.NET-10-512BD4)
 ![Interface](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![License](https://img.shields.io/badge/License-Private%20Use%20Only-B42339)
@@ -17,20 +17,17 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 > [!CAUTION]
 > **Use at your own risk.** Storage operations may permanently destroy data or render an operating system unusable. Back up important files on a separate physical disk and carefully verify every target. Do not interrupt non-cancellable operations by powering off or removing the device.
 
-## What's new in 1.10.44
+## What's new in 1.10.47
 
-- Automatic drive inventory refresh on Windows when devices are connected or disconnected.
-- Device changes during an active operation are processed after the operation finishes; the target selection is reset for safety.
-- The task-in-progress notice remains sharp and readable above the blurred, locked background.
-- Updated integrated manual.
-- Previous BIC improvements (1.10.43): automatic read-ahead disabled and final blocks processed without artificial padding.
-- BIC output buffers are flushed periodically (every 64 MiB); SHA-256 verification remains active.
-- Updated read-only surface scan handling.
-- Since 1.10.41, active operations lock the main window and prevent normal window closure; supported cancellation controls remain available.
-- Since 1.10.42, the locked background is blurred and dimmed.
-- Direct BIC staging at the backup destination and detailed I/O diagnostics remain available.
+- Whole-disk BIC restoration supports compatible targets of equal or greater capacity; smaller targets remain blocked.
+- Graphical comparison of image size, target capacity and remaining space.
+- Sector-based restoration preserves the original partitions and file systems. GPT metadata is adapted for larger targets; additional space remains unallocated.
+- FAT (FAT16) support for eligible Windows volumes, with a conservative 2 GiB size limit.
+- Improved handling of empty RAW disks during initialization, formatting and whole-disk deletion.
+- More detailed Windows operation errors in result dialogs and operation history.
+- Updated integrated manual; existing integrity and system-disk protections remain active.
 
-**Validation status:** Windows build and runtime testing of 1.10.44 are pending. The reported end-of-device I/O failure is not yet confirmed resolved; hardware errors remain possible.
+**Validation status:** Windows build and runtime testing of 1.10.47 are pending. The previously reported BIC I/O failure has not yet been confirmed resolved.
 
 The version badge identifies the current development version. See [Releases](../../releases) for published downloads and their validation status.
 
@@ -101,7 +98,7 @@ For resize operations, the input represents the **change in size**, not the fina
 
 ### Formatting
 
-Formatting creates a new file system and removes access to existing files. Quick Format on Windows retains the existing file system for eligible mounted non-system partitions. The default volume label is `BlackIce Core`, or `BLACKICE` where shorter labels are required.
+Formatting creates a new file system and removes access to existing files. Quick Format on Windows retains the existing file system for eligible mounted non-system partitions. The default volume label is `BlackIce Core`, or `BLACKICE` where shorter labels are required. Empty RAW disks can be initialized without an unnecessary preliminary partition deletion.
 
 ### Merging and volume management
 
@@ -120,6 +117,7 @@ SSD and flash wear leveling prevents a guarantee of complete physical erasure. A
 | File system | Typical use |
 | --- | --- |
 | NTFS | Windows, large files and Windows file permissions |
+| FAT (FAT16) | Eligible small Windows volumes, up to 2 GiB in BlackIce Core |
 | FAT32 | Broad device compatibility; individual files smaller than 4 GiB |
 | exFAT | Large-file exchange between operating systems |
 | ext2/ext3/ext4, Btrfs, XFS | Linux, subject to available native tools |
@@ -199,7 +197,7 @@ Since 1.10.40, backup creation writes the BIC directly to a staging location at 
 
 ### Restoration and compatibility
 
-The BIC tab accepts new ZIP archives and legacy standalone `.bic` files. Whole-disk images require an exactly matching destination capacity in bytes. Partition images have separate size and geometry requirements; larger destinations are not automatically expanded.
+The BIC tab accepts new ZIP archives and legacy standalone `.bic` files. Whole-disk images can be restored to compatible destinations with at least the original image capacity in bytes. Smaller targets are rejected. The confirmation dialog displays the image size, target capacity and capacity difference graphically. The original sector contents, partition layout and file systems are restored directly; separate formatting is unnecessary. For larger GPT disks, GPT metadata is adapted to the new disk boundary. Existing partitions are not automatically enlarged, and additional capacity remains unallocated. Partition images remain subject to separate size and geometry requirements.
 
 Existing safety protections remain active. Restoration can replace existing data and currently cannot be safely cancelled through the interface.
 
@@ -248,7 +246,7 @@ BlackIce Core is **closed-source software**. Its source code is not publicly ava
 | Access denied | Check required permissions and active operations |
 | BIC I/O error | Record the processing stage, byte position and error code; check the source device, connection and backup destination. Do not treat a failed backup as valid. |
 | BIC or SHA-256 error | Do not treat the archive as verified; check an independent backup |
-| Incorrect target size | Compare the image scope with actual device capacity |
+| Incorrect target size | Check image scope, actual capacity in bytes and target compatibility; a smaller whole-disk destination is not supported |
 | ZIP creation failed | Check free space, destination path and any reported retained BIC file |
 | Application fails to start | Check release runtime requirements and document the error and version |
 

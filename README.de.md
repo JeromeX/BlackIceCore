@@ -4,7 +4,7 @@
 
 **Professionelle Datenträger-, Partitions- und Image-Verwaltung für den privaten Gebrauch.**
 
-![Version](https://img.shields.io/badge/Version-1.10.39-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.40-087BC1)
 ![Technologie](https://img.shields.io/badge/.NET-10-512BD4)
 ![Oberfläche](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![Lizenz](https://img.shields.io/badge/Lizenz-Nur%20Privatnutzung-B42339)
@@ -17,13 +17,17 @@ BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, L
 > [!CAUTION]
 > **Benutzung auf eigene Gefahr!** Datenträgeroperationen können Daten unwiederbringlich zerstören oder ein Betriebssystem unbrauchbar machen. Sichere wichtige Daten vor Änderungen auf einem anderen physischen Datenträger. Prüfe jedes Ziel sorgfältig. Nicht abbrechbare Vorgänge dürfen nicht durch Ausschalten oder Entfernen des Mediums unterbrochen werden.
 
-## Neu in 1.10.39
+## Neu in 1.10.40
 
-- Größere animierte Fortschrittsdialoge mit anpassbarer Fenstergröße.
-- Startwarnung und allgemeiner Fortschrittsdialog stets mittig auf dem Monitor des Hauptfensters.
-- Verbesserte BIC-Vorabprüfungen und zusätzlicher Textbericht im ZIP-Archiv aus den vorherigen Versionen.
+- BIC-Sicherungsdaten werden direkt am Sicherungsziel geschrieben; die separate temporäre Rohdatendatei entfällt.
+- SHA-256-Verifizierung der Nutzdaten vor ZIP-Erstellung.
+- Detailliertere E/A-Fehlermeldungen mit Verarbeitungsschritt, Byteposition und Fehlercode.
+- Korrigierte Fortschrittsanzeige und aktualisiertes Handbuch.
+- Die größeren, zentrierten Fortschritts- und Startdialoge aus 1.10.39 bleiben erhalten.
 
-Die Versionsangabe bezeichnet den aktuellen Entwicklungsstand; verfügbare Downloads und deren Prüfstatus sind den jeweiligen Releases zu entnehmen.
+**Prüfstatus:** Windows-Build und Laufzeittests von 1.10.40 stehen noch aus. Hardwarebedingte E/A-Fehler bleiben möglich.
+
+Die Versionsangabe bezeichnet den aktuellen Entwicklungsstand. Verfügbare Downloads und deren Prüfstatus sind den jeweiligen [Releases](../../releases) zu entnehmen.
 
 ## Inhaltsverzeichnis
 
@@ -179,11 +183,11 @@ Meine-Sicherung.zip
 
 ### Dateiformat und Integrität
 
-Formatversion 1 verwendet die Kennung `BICORE01`, einen JSON-Header und die unveränderten Sektordaten. SHA-256 dient der Prüfung der Nutzdaten. Vor der Wiederherstellung wird der Nutzdatenhash erneut berechnet; nach dem Schreiben werden die geschriebenen Daten zur Verifizierung zurückgelesen. Die Prüfsumme ist keine digitale Signatur und belegt nicht die Herkunft eines Archivs.
+Formatversion 1 verwendet die Kennung `BICORE01`, einen JSON-Header und die unveränderten Sektordaten. SHA-256 dient der Prüfung der Nutzdaten. Seit 1.10.40 werden diese zusätzlich vor der ZIP-Erstellung verifiziert. Vor der Wiederherstellung wird der Nutzdatenhash erneut berechnet; nach dem Schreiben werden die geschriebenen Daten zur Verifizierung zurückgelesen. Die Prüfsumme ist keine digitale Signatur und belegt nicht die Herkunft eines Archivs.
 
 ### Speicherbedarf
 
-Die unkomprimierte Nutzdatengröße entspricht der Größe des gesicherten Sektorbereichs. Die ZIP-Kompressionsrate hängt vom Inhalt ab; verschlüsselte und bereits komprimierte Daten lassen sich häufig kaum verkleinern. Während der Erstellung können temporäre Nutzdaten, BIC und ZIP gleichzeitig Speicherplatz beanspruchen. Bei der Wiederherstellung aus ZIP wird das BIC vorübergehend entpackt. Plane ausreichend freien Speicher auf dem temporären Laufwerk und dem Sicherungslaufwerk ein. Bei der ZIP-Erstellung wird der verfügbare Speicher vorab geprüft, sofern er ermittelt werden kann. Bereits vorhandene ZIP-Dateien werden nicht überschrieben.
+Die unkomprimierte Nutzdatengröße entspricht der Größe des gesicherten Sektorbereichs. Die ZIP-Kompressionsrate hängt vom Inhalt ab; verschlüsselte und bereits komprimierte Daten lassen sich häufig kaum verkleinern. Seit 1.10.40 wird das BIC direkt am Sicherungsziel in einem Arbeitsverzeichnis erstellt; eine separate temporäre Rohdatendatei entfällt. BIC und ZIP können weiterhin gleichzeitig Speicherplatz beanspruchen. Bei der ZIP-Erstellung wird der verfügbare Speicher vorab geprüft, sofern er ermittelt werden kann. Vorhandene ZIP-Dateien werden nicht überschrieben. Bei der Wiederherstellung aus ZIP wird das BIC vorübergehend entpackt.
 
 ### Wiederherstellung und Kompatibilität
 
@@ -230,6 +234,7 @@ SHA-256 wird für ausgewählte Integritätsprüfungen eingesetzt. Zielidentität
 | Laufwerk fehlt | Inventarmeldung prüfen und Übersicht aktualisieren |
 | Aktion nicht verfügbar | Zielauswahl, Schutzstatus, Betriebssystem und angezeigte Begründung prüfen |
 | Zugriff verweigert | Erforderliche Berechtigungen und laufende Vorgänge prüfen |
+| BIC-E/A-Fehler | Verarbeitungsschritt, Byteposition und Fehlercode dokumentieren; Quelle, Anschluss und Sicherungsziel prüfen. Fehlgeschlagene Sicherung nicht als gültig behandeln. |
 | BIC- oder SHA-256-Fehler | Archiv nicht als verifiziert verwenden; unabhängige Sicherung prüfen |
 | Zielgröße stimmt nicht | Image-Umfang und tatsächliche Kapazität vergleichen |
 | ZIP-Erstellung fehlgeschlagen | Freien Speicher und gegebenenfalls den gemeldeten Original-BIC-Pfad prüfen |
@@ -244,6 +249,8 @@ Start-, System-, EFI-, Wiederherstellungs- und schreibgeschützte Bereiche unter
 Einstellungen und Vorgangsverlauf werden lokal gespeichert. Unter Windows befinden sie sich im Benutzerprofil unter `%LOCALAPPDATA%/BlackIceCore`. Image-Downloads greifen auf externe Anbieter zu. BIC-Archive und Informationsdateien können sensible Daten enthalten; sie müssen entsprechend geschützt aufbewahrt werden.
 
 ## Lizenz und Nutzungsbedingungen
+
+Die vollständigen [proprietären Lizenzbedingungen](LICENSE) stehen auf Deutsch und Englisch zur Verfügung.
 
 **Copyright © 2026 Malte Speck. Alle Rechte vorbehalten.**
 

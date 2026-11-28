@@ -4,7 +4,7 @@
 
 **English** · [Deutsch](README.de.md)
 
-![Version](https://img.shields.io/badge/Version-1.10.40-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.43-087BC1)
 ![Technology](https://img.shields.io/badge/.NET-10-512BD4)
 ![Interface](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![License](https://img.shields.io/badge/License-Private%20Use%20Only-B42339)
@@ -17,15 +17,16 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 > [!CAUTION]
 > **Use at your own risk.** Storage operations may permanently destroy data or render an operating system unusable. Back up important files on a separate physical disk and carefully verify every target. Do not interrupt non-cancellable operations by powering off or removing the device.
 
-## What's new in 1.10.40
+## What's new in 1.10.43
 
-- BIC backup data is written directly to the backup destination, eliminating the separate temporary raw payload file.
-- SHA-256 payload verification before ZIP packaging.
-- More detailed I/O errors with processing stage, byte position and error code.
-- Corrected backup progress reporting and updated integrated manual.
-- The larger, centered progress and startup dialogs introduced in 1.10.39 remain available.
+- Revised BIC raw-device reading: automatic read-ahead disabled and final blocks processed without artificial padding.
+- BIC output buffers are flushed periodically (every 64 MiB); SHA-256 verification remains active.
+- Updated read-only surface scan handling.
+- Since 1.10.41, active operations lock the main window and prevent normal window closure; supported cancellation controls remain available.
+- Since 1.10.42, the locked background is blurred and dimmed.
+- Direct BIC staging at the backup destination and detailed I/O diagnostics remain available.
 
-**Validation status:** Windows build and runtime testing of 1.10.40 are pending. Hardware-related I/O failures remain possible.
+**Validation status:** Windows build and runtime testing of 1.10.43 are pending. The reported end-of-device I/O failure is not yet confirmed resolved; hardware errors remain possible.
 
 The version badge identifies the current development version. See [Releases](../../releases) for published downloads and their validation status.
 
@@ -74,7 +75,7 @@ Availability depends on the operating system, file system, detected device and p
 - **Volume drawer:** collapsible volume and file system table with adjustable height.
 - **Dialogs:** graphical target summaries, safety warnings, animated activity indicators and operation results.
 
-Window positions, sizes and panel dimensions are stored locally. The startup notice and general progress dialog are centered instead of restoring a saved position. The sidebar adapts its font size and width to the available window size. Activity animations are separate from measured progress and do not themselves indicate how much data has been processed.
+Window positions, sizes and panel dimensions are stored locally. The startup notice and general progress dialog are centered instead of restoring a saved position. The sidebar adapts its font size and width to the available window size. Activity animations are separate from measured progress and do not themselves indicate how much data has been processed. During active operations, the main window is locked, blurred and dimmed. Normal window closure is blocked until completion or failure; supported cancellation options remain accessible.
 
 ## Getting started
 
@@ -182,7 +183,7 @@ The report describes the inventory before backup, not measured post-restore usag
 
 ### File format and integrity
 
-Format version 1 uses the `BICORE01` identifier, a JSON header and unchanged sector data. SHA-256 provides payload integrity checking. Since 1.10.40, the payload is also verified before ZIP packaging. The payload checksum is recalculated before restoration, and written data is read back for verification.
+Format version 1 uses the `BICORE01` identifier, a JSON header and unchanged sector data. SHA-256 provides payload integrity checking. Since 1.10.40, the payload is also verified before ZIP packaging. Version 1.10.43 revises raw-device reads and periodically flushes the output buffer. Failed reads must not be treated as a successful backup. The payload checksum is recalculated before restoration, and written data is read back for verification.
 
 A checksum is not a digital signature and does not authenticate the origin of an archive.
 

@@ -1,251 +1,271 @@
 # BlackIce Core
 
-**Professionelle Datenträger-, Partitions- und Image-Verwaltung für den privaten Gebrauch.**
+**Professional disk, partition and image management for personal use.**
 
-![Version](https://img.shields.io/badge/Version-1.10.36-087BC1)
-![Technologie](https://img.shields.io/badge/.NET-10-512BD4)
-![Oberfläche](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
-![Lizenz](https://img.shields.io/badge/Lizenz-Nur%20Privatnutzung-B42339)
-![Quellcode](https://img.shields.io/badge/Source-Closed%20Source-142C42)
+**English** · [Deutsch](README.de.md)
 
-BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, Laufwerksdiagnose, Startmedien und sektorbasierte Images in einer Desktop-Anwendung. Die deutsch- und englischsprachige Benutzeroberfläche stellt erkannte Laufwerke und Partitionen übersichtlich dar und bietet zentrale Sicherheitsprüfungen vor Änderungen.
+![Version](https://img.shields.io/badge/Version-1.10.39-087BC1)
+![Technology](https://img.shields.io/badge/.NET-10-512BD4)
+![Interface](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
+![License](https://img.shields.io/badge/License-Private%20Use%20Only-B42339)
+![Source](https://img.shields.io/badge/Source-Closed%20Source-142C42)
 
-**Copyright © 2026 Malte Speck. Alle Rechte vorbehalten.**
+BlackIce Core combines graphical disk management, partition operations, drive diagnostics, bootable media and sector-based backups in a single desktop application. Its English and German interface presents detected disks and partitions clearly and provides safety checks before changes are made.
+
+**Copyright © 2026 Malte Speck. All rights reserved.**
 
 > [!CAUTION]
-> **Benutzung auf eigene Gefahr!** Datenträgeroperationen können Daten unwiederbringlich zerstören oder ein Betriebssystem unbrauchbar machen. Sichere wichtige Daten vor Änderungen auf einem anderen physischen Datenträger. Prüfe jedes Ziel sorgfältig. Nicht abbrechbare Vorgänge dürfen nicht durch Ausschalten oder Entfernen des Mediums unterbrochen werden.
+> **Use at your own risk.** Storage operations may permanently destroy data or render an operating system unusable. Back up important files on a separate physical disk and carefully verify every target. Do not interrupt non-cancellable operations by powering off or removing the device.
 
-## Inhaltsverzeichnis
+## What's new in 1.10.39
 
-- [Funktionsübersicht](#funktionsübersicht)
-- [Benutzeroberfläche](#benutzeroberfläche)
-- [Erste Schritte](#erste-schritte)
-- [Partitionen und Dateisysteme](#partitionen-und-dateisysteme)
-- [Laufwerksdiagnose](#laufwerksdiagnose)
+- Larger animated progress dialogs with improved typography.
+- The startup safety notice and general progress dialog always open centered on the monitor containing the main window.
+- Dialog sizes adapt to the available screen area and DPI scaling.
+- Other windows retain their saved layouts.
+- Recent versions also introduced adaptive sidebar typography, improved BIC archive preflight checks and an additional human-readable archive report.
+
+The version badge identifies the current development version. See [Releases](../../releases) for published downloads and their validation status.
+
+## Contents
+
+- [Features](#features)
+- [User interface](#user-interface)
+- [Getting started](#getting-started)
+- [Partitions and file systems](#partitions-and-file-systems)
+- [Drive diagnostics](#drive-diagnostics)
 - [BlackIce Media](#blackice-media)
 - [BlackIce Image Container (BIC)](#blackice-image-container-bic)
-- [Warteschlange und Verlauf](#warteschlange-und-verlauf)
-- [Handbuch und Einstellungen](#handbuch-und-einstellungen)
-- [Systemanforderungen](#systemanforderungen)
-- [Technische Grundlage](#technische-grundlage)
-- [Fehlerbehebung](#fehlerbehebung)
-- [Sicherheit und Datenschutz](#sicherheit-und-datenschutz)
-- [Lizenz und Nutzungsbedingungen](#lizenz-und-nutzungsbedingungen)
+- [Operation queue and history](#operation-queue-and-history)
+- [Manual and settings](#manual-and-settings)
+- [System requirements](#system-requirements)
+- [Technology](#technology)
+- [Troubleshooting](#troubleshooting)
+- [Safety and privacy](#safety-and-privacy)
+- [License and terms of use](#license-and-terms-of-use)
 
-## Funktionsübersicht
+## Features
 
-| Bereich | Funktion |
+| Area | Functionality |
 | --- | --- |
-| Laufwerksübersicht | Live-Erkennung physischer Datenträger, Partitionen und Volumes |
-| Laufwerksinformationen | Modell, Anschluss, Kapazität, Dateisystem, Partitionsschema und gemeldeter Zustand |
-| Partitionierung | Partitionen erstellen, Größe ändern, zusammenführen und verwalten |
-| Formatierung | Unterstützte Dateisysteme, Schnellformatierung und vollständige Datenträgerformatierung |
-| Löschen | Quick Erase, Partitionslöschung und getrennte Löschoptionen |
-| Diagnose | Schreibgeschützter Oberflächentest mit 128 grafischen Prüfbereichen |
-| Wartung | Dateisystemprüfung und plattformabhängige Optimierung |
-| BlackIce Media | Offizielle Image-Quellen, Downloads und Erstellung bootfähiger USB-Medien |
-| BIC Images | Sektorbasierte Sicherung, ZIP-Archiv mit Informationsdatei und Wiederherstellung |
-| Organisation | Aktionswarteschlange, lokaler Vorgangsverlauf und Suchfilter |
-| Hilfe | Integriertes, durchsuchbares Offline-Handbuch auf Deutsch und Englisch |
+| Drive overview | Live detection of physical disks, partitions and volumes |
+| Drive information | Model, connection type, capacity, file system, partition scheme and reported health |
+| Partition management | Create, resize, merge and manage supported partitions |
+| Formatting | Supported file systems, quick format and whole-disk formatting |
+| Erase operations | Quick Erase and separate partition and disk deletion options |
+| Diagnostics | Read-only surface scan with 128 graphical test areas |
+| Maintenance | File system checks and platform-dependent optimization |
+| BlackIce Media | Official image sources, downloads and bootable USB media creation |
+| BIC Images | Sector-based backup, ZIP packaging, information reports and restoration |
+| Organization | Operation queue and searchable local history |
+| Help | Integrated searchable offline manual in English and German |
 
-Die tatsächliche Verfügbarkeit hängt vom Betriebssystem, dem Dateisystem, dem erkannten Ziel und dessen Schutzstatus ab. Nicht jede dargestellte Option ist auf jeder Plattform ausführbar.
+Availability depends on the operating system, file system, detected device and protection status. Not every displayed option can be executed on every platform.
 
-## Benutzeroberfläche
+## User interface
 
-- **Linke Navigation:** Zugriff auf Laufwerke, Partitionsfunktionen, BlackIce Media, Wartung, Verlauf, Einstellungen sowie Handbuch & Hilfe.
-- **Obere Schnellaktionen:** Laufwerksinformationen, Laufwerksgesundheit, Schnellformatierung, Quick Erase, Funktionsbereich und Aktualisierung.
-- **Datenträgerkarten:** Farbige Kennzeichnung der Laufwerke, Kapazitätsangaben und gemeldeter Gesundheitszustand.
-- **Partitionsgrafik:** Proportionale Darstellung der Partitionen; die Flächenfüllung visualisiert bekannte Speicherbelegung. Kleine Partitionen können zur Lesbarkeit vergrößert dargestellt werden.
-- **Rechter Funktionsbereich:** Register für Aktionen, BlackIce Media und BIC Images; über einen farbigen Ziehgriff horizontal verstellbar.
-- **Unterer Volumebereich:** Ein- und ausklappbare Tabelle für Volumes und Dateisysteme mit verstellbarer Höhe.
-- **Dialoge:** Grafische Zielinformationen, Sicherheitswarnungen, animierte Aktivitätsanzeigen und Ergebnisdarstellung.
+- **Left navigation:** drives, partition functions, BlackIce Media, maintenance, history, settings and help.
+- **Top toolbar:** drive information, drive health, Quick Format, Quick Erase, functions panel and refresh.
+- **Drive cards:** color-coded devices, capacity and reported health.
+- **Partition map:** proportional partition blocks with area fills representing known storage usage. Very small partitions may be enlarged for legibility.
+- **Right functions panel:** Actions, BlackIce Media and BIC Images, with a draggable horizontal splitter.
+- **Volume drawer:** collapsible volume and file system table with adjustable height.
+- **Dialogs:** graphical target summaries, safety warnings, animated activity indicators and operation results.
 
-Fensterpositionen, Fenstergrößen und Bereichsmaße werden lokal gespeichert. Dialoge berücksichtigen den verfügbaren Bildschirmbereich. Die Aktivitätsanimation ist von der Fortschrittsmessung getrennt und zeigt allein nicht an, wie viele Daten bereits verarbeitet wurden.
+Window positions, sizes and panel dimensions are stored locally. The startup notice and general progress dialog are centered instead of restoring a saved position. The sidebar adapts its font size and width to the available window size. Activity animations are separate from measured progress and do not themselves indicate how much data has been processed.
 
-## Erste Schritte
+## Getting started
 
-1. Lade eine bereitgestellte Programmversion aus dem Bereich [Releases](../../releases) herunter, sofern dort eine Veröffentlichung verfügbar ist.
-2. Starte die installierte oder entpackte Anwendung. Beachte gegebenenfalls die Hinweise des jeweiligen Release-Pakets zur benötigten .NET-Laufzeit.
-3. Lies die Sicherheitsbestätigung. Ohne Zustimmung wird das Programm beendet.
-4. Wähle Deutsch oder Englisch und prüfe die erkannten Datenträger in der Übersicht.
-5. Markiere das gewünschte Laufwerk oder eine Partition. Eine Auswahl allein verändert keine Daten.
+1. Download an available application package from [Releases](../../releases).
+2. Launch the installed or extracted application. Follow the release-specific runtime requirements.
+3. Read and accept the startup safety notice. Declining it exits the application.
+4. Choose English or German and review the detected storage devices.
+5. Select the required disk or partition. Selection alone does not modify data.
 
-Mit **Neu laden** wird die Bestandsaufnahme aktualisiert. Bei eingeschränkter Erkennung kann die Anwendung nur eingebundene Volumes anzeigen; physische Schreibaktionen können dann nicht verfügbar sein.
+Use **Refresh** to update the inventory. If physical disk detection is unavailable, the application may show only mounted volumes, and physical write operations may be unavailable.
 
-## Partitionen und Dateisysteme
+## Partitions and file systems
 
-### Partition erstellen und Größe ändern
+### Creating and resizing partitions
 
-BlackIce Core zeigt geeigneten nicht zugewiesenen Speicher, unterstützt eine Größenangabe in GB und bietet eine grafische Vorschau bei Größenänderungen. Der Maximum-Button übernimmt die ermittelte Grenze. Nicht zugewiesener Speicher außerhalb einer Partition ist nicht mit freiem Speicher innerhalb eines Dateisystems gleichzusetzen.
+BlackIce Core displays suitable unallocated space and supports size inputs in GB. The Maximum button uses the detected limit. Unallocated disk space is different from free space inside a file system.
 
-Bei der Größenänderung bezeichnet die Eingabe die **Änderung** in GB, nicht die endgültige Kapazität. Die Live-Vorschau stellt, soweit zuverlässig möglich, die geplante Größe und den entstehenden freien Bereich dar. Die tatsächliche Änderung unterliegt den Grenzen des Dateisystems und der Partitionsgeometrie.
+For resize operations, the input represents the **change in size**, not the final partition capacity. Where reliable information is available, the live preview displays the planned partition size and resulting unallocated space. Actual changes depend on file system limits and partition geometry.
 
-### Formatierung
+### Formatting
 
-Die Formatierungsfunktion legt ein neues Dateisystem an. Vorhandene Dateien gehen dabei verloren. Die Schnellformatierung unter Windows verwendet bei geeigneten eingebundenen Nicht-Systempartitionen das bestehende Dateisystem. Die Standardbezeichnung lautet `BlackIce Core`; bei kürzeren zulässigen Bezeichnungen wird `BLACKICE` verwendet.
+Formatting creates a new file system and removes access to existing files. Quick Format on Windows retains the existing file system for eligible mounted non-system partitions. The default volume label is `BlackIce Core`, or `BLACKICE` where shorter labels are required.
 
-### Zusammenführen und Volume-Verwaltung
+### Merging and volume management
 
-Die Partitionszusammenführung ist für geeignete benachbarte Partitionen vorgesehen. Der Dienst prüft die Voraussetzungen und verifiziert kopierte Dateiinhalte mit SHA-256. Die Anwendung unterstützt außerdem je nach Plattform das Ändern von Volume-Bezeichnungen, Laufwerksbuchstaben, das Ein- und Aushängen und das sichere Auswerfen geeigneter Wechselmedien.
+Partition merging is intended for eligible adjacent partitions. The service checks prerequisites and verifies copied files using SHA-256. Depending on the platform, volume management also supports changing labels and drive letters, mounting, unmounting and safely ejecting eligible removable media.
 
-Die Konvertierung von FAT/FAT32 zu NTFS ist unter Windows für geeignete Volumes verfügbar. Sie ist nicht mit Formatierung gleichzusetzen und bietet keine automatische Rückkonvertierung.
+Windows supports FAT/FAT32-to-NTFS conversion for suitable volumes. Conversion is different from formatting and does not provide automatic reverse conversion.
 
-### Löschfunktionen
+### Erase operations
 
-Quick Erase bietet eine Auswahl von 1, 3 oder 7 Überschreibdurchgängen für die vorhandene Partitionslöschfunktion. Partitionslöschung, vollständige Datenträgerformatierung und das Entfernen einer Partitionstabelle sind unterschiedliche Operationen mit unterschiedlichen Auswirkungen. Diese Funktionen sind irreversibel; Schutzprüfungen und ausdrückliche Bestätigungen bleiben maßgeblich. Bei SSDs und Flash-Medien besteht aufgrund von Wear-Leveling keine Garantie für eine vollständige physische Löschung. Mehr Überschreibdurchgänge bedeuten nicht automatisch eine höhere Sicherheit auf solchen Medien.
+Quick Erase provides 1, 3 or 7 overwrite-pass choices for the existing partition deletion function. Partition deletion, whole-disk formatting and partition table removal are distinct operations with different consequences. These changes are irreversible and subject to explicit confirmation and protection checks.
 
-### Dateisysteme und Partitionsschemata
+SSD and flash wear leveling prevents a guarantee of complete physical erasure. Additional overwrite passes do not automatically provide greater assurance on such devices.
 
-| Dateisystem | Typischer Einsatz |
+### File systems and partition schemes
+
+| File system | Typical use |
 | --- | --- |
-| NTFS | Windows, große Dateien und Windows-Dateiberechtigungen |
-| FAT32 | Hohe Gerätekompatibilität; einzelne Dateien kleiner als 4 GiB |
-| exFAT | Austausch großer Dateien zwischen verschiedenen Betriebssystemen |
-| ext2/ext3/ext4, Btrfs, XFS | Linux-Dateisysteme, abhängig von verfügbaren nativen Werkzeugen |
-| APFS, HFS+ | macOS-Dateisysteme, abhängig vom jeweiligen Vorgang |
+| NTFS | Windows, large files and Windows file permissions |
+| FAT32 | Broad device compatibility; individual files smaller than 4 GiB |
+| exFAT | Large-file exchange between operating systems |
+| ext2/ext3/ext4, Btrfs, XFS | Linux, subject to available native tools |
+| APFS, HFS+ | macOS, depending on the operation |
 
-GPT ist das moderne Partitionsschema, MBR dient insbesondere der Kompatibilität mit älteren Systemen. Die Auswahl eines Zielbetriebssystems beeinflusst die angebotenen Optionen, führt aber keine fremden Betriebssystembefehle aus. Die Tabelle ist keine Zusicherung, dass alle Operationen für jedes Dateisystem unterstützt werden.
+GPT is a modern partition scheme, while MBR is useful for compatibility with older systems. Selecting a target operating system changes the available options but does not execute commands belonging to another operating system. The table does not guarantee support for every operation on every listed file system.
 
-## Laufwerksdiagnose
+## Drive diagnostics
 
-Der Oberflächentest liest den ausgewählten physischen Datenträger, ohne dessen Daten zu verändern. Die grafische Karte besteht aus **128 proportionalen Prüfbereichen**.
+The read-only surface scan reads the selected physical disk without modifying its data. The graphical map consists of **128 proportional test areas**.
 
-| Farbe | Bedeutung |
+| Color | Meaning |
 | --- | --- |
-| Grün | Bereich erfolgreich gelesen |
-| Violett | Bereich wird gelesen |
-| Rot | Lesefehler |
-| Grau | Prüfung ausstehend |
+| Green | Successfully read |
+| Purple | Reading |
+| Red | Read error |
+| Gray | Pending |
 
-Neben dem Fortschritt werden gelesene Bytes sowie eine Hex-/ASCII-Stichprobe eines Sektors angezeigt. Der Test kann über die Oberfläche abgebrochen werden; der erreichte Prozentsatz wird im Vorgangsverlauf dokumentiert.
+The dialog shows progress, bytes read and a hexadecimal/ASCII sector sample. The scan can be cancelled, and the reached percentage is recorded in the operation history.
 
-Die gemeldete Laufwerksgesundheit stammt aus der Datenträgerinventarisierung. Ein erfolgreicher Lesetest ist kein vollständiger SMART-Selbsttest und keine Garantie für zukünftige Zuverlässigkeit. Die Dateisystemprüfung und Optimierung verwenden die verfügbaren Werkzeuge des jeweiligen Betriebssystems; sie sind keine Datenrettungsfunktionen.
+Reported drive health comes from the storage inventory. A successful read scan is not a complete SMART self-test or a guarantee of future reliability. File system checks and optimization use available operating system tools and are not data recovery functions.
 
 ## BlackIce Media
 
-BlackIce Media bündelt die Verwaltung von Installations- und Startimages. Der Katalog enthält offizielle Bezugsquellen für Ubuntu, Debian, Fedora und Raspberry Pi OS. Windows-ISOs werden über die offizielle Microsoft-Quelle bezogen. Lokale Images können ebenfalls ausgewählt werden.
+BlackIce Media manages installation and boot images. Its catalog includes official sources for Ubuntu, Debian, Fedora and Raspberry Pi OS. Windows ISO images are obtained from Microsoft's official source. Local images can also be selected.
 
-Unterstützte Downloads zeigen Fortschritt und Datenmenge und lassen sich abbrechen. Unvollständige Downloads dürfen nicht als fertige Images verwendet werden. Komprimierte Raspberry-Pi-Images können ein zusätzliches Entpackwerkzeug wie xz oder 7-Zip benötigen.
+Supported downloads display progress and transferred data and can be cancelled. Incomplete downloads must not be treated as valid images. Compressed Raspberry Pi images may require an additional extraction tool such as xz or 7-Zip.
 
-Die Anwendung unterscheidet Rohimages mit eigenem Partitionslayout und geeignete Windows-Installations-ISOs. Nur für letztere stehen die entsprechenden Optionen für GPT/UEFI oder MBR/BIOS, Dateisystem, Volume-Bezeichnung und Zuordnungseinheit zur Verfügung. Die tatsächliche Bootfähigkeit hängt auch von der Firmware und dem Zielgerät ab.
+The application distinguishes raw images containing their own partition layout from supported Windows installation ISOs. Relevant GPT/UEFI or MBR/BIOS, file system, volume label and allocation-unit options apply only to supported Windows ISO workflows. Bootability also depends on firmware and the target device.
 
 > [!WARNING]
-> Beim Erstellen eines Startmediums werden vorhandene Daten auf dem ausgewählten USB-Ziel ersetzt. Verwende ausschließlich eigene, geeignete Medien und sichere deren Daten zuvor. Der laufende Schreibvorgang ist derzeit nicht sicher über die Oberfläche abbrechbar.
+> Creating bootable media replaces existing data on the selected USB target. Use only suitable devices you own and back up their contents beforehand. An active image-writing operation cannot currently be safely cancelled through the interface.
 
 ## BlackIce Image Container (BIC)
 
-**BIC** steht für **BlackIce Image Container**. Es ist ein proprietäres, sektorbasiertes Abbildformat von BlackIce Core. Die Funktion ist derzeit unter Windows verfügbar.
+**BIC** stands for **BlackIce Image Container**, a proprietary sector-based image format developed for BlackIce Core. This feature is currently available on Windows.
 
-### Sicherungsumfang
+### Backup scope
 
-| Image-Typ | Inhalt |
+| Image type | Contents |
 | --- | --- |
-| Datenträgerimage | Vollständiger ausgewählter Datenträger einschließlich Partitionslayout und Sektoren außerhalb der Partitionen |
-| Partitionsimage | Sektoren der ausgewählten Partition; nicht die gesamte Partitionstabelle des Datenträgers |
+| Whole-disk image | Complete selected disk, including partition layout and sectors outside partitions |
+| Partition image | Sectors of the selected partition, not the entire disk partition table |
 
-Ein BIC enthält den gesamten gesicherten Sektorbereich und nicht nur belegte Dateien. Auch freie Speicherbereiche und möglicherweise darin verbliebene Daten können enthalten sein. Ein BIC ist weder ein ISO-Installationsmedium noch ein gewöhnliches Dateiarchiv. Bei einer laufenden Anwendung können sich Quelldaten während der Sicherung ändern; ein konsistenter Anwendungssnapshot wird nicht erstellt.
+A BIC image contains the complete captured sector range rather than only allocated files. Free areas and residual data may be included. It is neither an installation ISO nor a conventional file archive. Source data may change while a live system is running; the backup does not create an application-consistent snapshot.
 
-### ZIP-Archiv und Informationsdatei
+### ZIP archive structure
 
-Neue BIC-Sicherungen werden als ZIP-Archiv ausgegeben:
+New backups are packaged as ZIP archives:
 
 ```text
-Meine-Sicherung.zip
+My-backup.zip
 ├── image.bic
-└── info.json
+├── info.json
+└── info.txt
 ```
 
-`image.bic` enthält das Originalabbild mit Metadaten und SHA-256-Prüfsumme. `info.json` dokumentiert den vor der Sicherung erkannten Zustand, unter anderem:
+- **image.bic:** Original image containing metadata, sector data and the SHA-256 payload checksum.
+- **info.json:** Structured source inventory and image information.
+- **info.txt:** Compact human-readable backup summary.
 
-- Erfassungszeit in UTC und Image-Manifest
-- Datenträgermodell, Anschluss, Kapazität und Partitionsschema
-- Partitionsreferenzen, Größen und Offsets
-- Dateisysteme, Laufwerksbuchstaben und Volume-Bezeichnungen
-- Belegte und freie Bytes sowie Belegungsprozente, sofern bekannt
-- SHA-256-Prüfsumme der Image-Nutzdaten
+The JSON report includes the UTC capture time, image manifest, source device model and connection type, capacity, partition scheme, partition references, sizes, offsets, file systems, drive letters and volume labels. Used and free bytes and usage percentages are recorded when known. Unknown usage values are represented as `null`.
 
-Unbekannte Belegungswerte werden als `null` gespeichert. Der Bericht dient der Dokumentation; für die Wiederherstellung ist der BIC-Header maßgeblich. ZIP-Archive sind nicht verschlüsselt und können vertrauliche Informationen enthalten.
+The report describes the inventory before backup, not measured post-restore usage. The BIC header remains authoritative for restoration. ZIP archives are not encrypted and may contain sensitive data.
 
-### Dateiformat und Integrität
+### File format and integrity
 
-Formatversion 1 verwendet die Kennung `BICORE01`, einen JSON-Header und die unveränderten Sektordaten. SHA-256 dient der Prüfung der Nutzdaten. Vor der Wiederherstellung wird der Nutzdatenhash erneut berechnet; nach dem Schreiben werden die geschriebenen Daten zur Verifizierung zurückgelesen. Die Prüfsumme ist keine digitale Signatur und belegt nicht die Herkunft eines Archivs.
+Format version 1 uses the `BICORE01` identifier, a JSON header and unchanged sector data. SHA-256 provides payload integrity checking. The payload checksum is recalculated before restoration, and written data is read back for verification.
 
-### Speicherbedarf
+A checksum is not a digital signature and does not authenticate the origin of an archive.
 
-Die unkomprimierte Nutzdatengröße entspricht der Größe des gesicherten Sektorbereichs. Die ZIP-Kompressionsrate hängt vom Inhalt ab; verschlüsselte und bereits komprimierte Daten lassen sich häufig kaum verkleinern. Während der Erstellung können temporäre Nutzdaten, BIC und ZIP gleichzeitig Speicherplatz beanspruchen. Bei der Wiederherstellung aus ZIP wird das BIC vorübergehend entpackt. Plane ausreichend freien Speicher auf dem temporären Laufwerk und dem Sicherungslaufwerk ein.
+### Storage requirements
 
-### Wiederherstellung und Kompatibilität
+The uncompressed payload size corresponds to the entire captured sector range. Compression efficiency varies with the contents; encrypted or already compressed data may shrink very little.
 
-Das BIC-Register unterstützt neue ZIP-Archive und ältere `.bic`-Dateien. Ganze Datenträgerabbilder erfordern eine in Byte exakt übereinstimmende Zielkapazität. Partitionsabbilder unterliegen eigenen Größen- und Geometrieanforderungen; ein größeres Ziel wird nicht automatisch erweitert. Schutzprüfungen gelten weiterhin. Die Wiederherstellung kann vorhandene Daten vollständig ersetzen und ist derzeit nicht sicher über die Oberfläche abbrechbar.
+Temporary payload data, the BIC image and the ZIP archive can require storage simultaneously. ZIP creation checks available destination space when possible and refuses to overwrite an existing archive. Allow sufficient free space on both temporary and backup drives. Restoring a ZIP requires temporary extraction of its BIC image.
 
-Bewahre wichtige Sicherungen zusätzlich unabhängig auf. Eine erfolgreiche Erstellung ist kein Ersatz für eine überprüfte Backup-Strategie. Bei einer fehlgeschlagenen ZIP-Erstellung kann ein erhaltenes Original-BIC gemeldet werden.
+### Restoration and compatibility
 
-## Warteschlange und Verlauf
+The BIC tab accepts new ZIP archives and legacy standalone `.bic` files. Whole-disk images require an exactly matching destination capacity in bytes. Partition images have separate size and geometry requirements; larger destinations are not automatically expanded.
 
-Der Aktionsbereich erfasst Ziel und Parameter vorgemerkter Aktionen. Die Warteschlange verarbeitet die Einträge nacheinander, prüft deren Zielidentität erneut und verlangt die erforderlichen Bestätigungen. Bei Fehlern oder Abbruch wird die weitere Verarbeitung gestoppt. **Nach aktuellem Vorgang stoppen** lässt ausstehende Aktionen bestehen, ohne den laufenden Vorgang zu unterbrechen.
+Existing safety protections remain active. Restoration can replace existing data and currently cannot be safely cancelled through the interface.
 
-Der lokale Vorgangsverlauf enthält bis zu 100 Einträge mit Zeit, Ziel, Aktion und Ergebnis. Eine Suche sowie Filter für erfolgreiche und fehlgeschlagene Vorgänge erleichtern die Diagnose.
+Maintain independent copies of important backups. Successful creation alone is not a substitute for a validated backup strategy. If packaging fails after image creation, the application may report the location of a retained original BIC.
 
-## Handbuch und Einstellungen
+## Operation queue and history
 
-Über **Handbuch & Hilfe** in der linken Navigation steht ein integriertes Offline-Handbuch mit 27 Kapiteln in deutscher und englischer Sprache zur Verfügung. Es enthält Funktionsbeschreibungen, Bedienhinweise, Sicherheitsinformationen, Fehlerbehebung und sieben ausführliche BIC-Kapitel.
+The Actions panel records the target and parameters of queued operations. Entries are processed sequentially with identity revalidation and required confirmations. A failure or cancellation stops further processing. **Stop after current operation** leaves pending entries intact without interrupting the active operation.
 
-Die Einstellungen verwalten unter anderem das Schließverhalten: Das Hauptfenster kann beim Schließen vollständig beendet oder in den Infobereich minimiert werden. Laufende Vorgänge können das Beenden vorübergehend sperren. Sprache, Fensterpositionen und Fenstergrößen werden lokal gespeichert.
+The local operation history contains up to 100 entries including time, target, operation and outcome. Search and success/failure filters assist troubleshooting.
 
-## Systemanforderungen
+## Manual and settings
 
-| Komponente | Voraussetzung |
+**Manual & Help** provides an integrated searchable offline manual containing 27 chapters in English and German, including seven dedicated BIC chapters. It covers functionality, usage, safety and troubleshooting.
+
+Settings include the behavior of the main window when closed: exit the application or minimize to the notification area. Active operations may temporarily prevent exiting. Language preferences, window sizes and positions are stored locally.
+
+## System requirements
+
+| Component | Requirement |
 | --- | --- |
-| Betriebssystem | Windows; native Teilfunktionen für Linux und macOS sind implementiert. Beachte die tatsächlich bereitgestellten Release-Pakete. |
-| Laufzeit | Passende .NET 10 Runtime, sofern im jeweiligen Paket nicht enthalten |
-| Berechtigungen | Administrator- oder Root-Freigabe für erforderliche Datenträgeroperationen |
-| Speicher | Ausreichend freier Platz für Downloads, Images, Sicherungen und temporäre Dateien |
-| Zusätzliche Werkzeuge | Je nach Betriebssystem und Funktion native Speicher- oder Dateisystemwerkzeuge sowie gegebenenfalls Entpackprogramme |
+| Operating system | Windows; native subsets are implemented for Linux and macOS. Check published release packages. |
+| Runtime | Compatible .NET 10 Runtime, unless bundled with the release |
+| Permissions | Administrator or root authorization for operations requiring it |
+| Storage | Sufficient space for downloads, images, backups and temporary files |
+| Additional tools | Platform-specific storage and file system utilities and, where required, extraction software |
 
-BIC und die obere Schnellformatierung sind derzeit Windows-spezifisch. Die Implementierung nativer Linux- und macOS-Funktionen ist keine Zusicherung, dass für diese Plattformen bereits fertige, getestete Installationspakete veröffentlicht wurden.
+BIC and the top-toolbar Quick Format function are currently Windows-specific. Native Linux and macOS functionality does not imply that tested installers for those platforms have already been published.
 
-## Technische Grundlage
+## Technology
 
-BlackIce Core wurde als native Desktop-Anwendung mit **C# und .NET 10** entwickelt. Die Benutzeroberfläche basiert auf **Avalonia UI 12**, dem Fluent-Theme und der Schriftfamilie Inter.
+BlackIce Core was developed as a desktop application using **C# and .NET 10**, with **Avalonia UI 12**, the Fluent theme and Inter typography.
 
-Die Anwendung kombiniert eine grafische Präsentationsschicht mit getrennten Diensten für Datenträgerinventarisierung, Speicheroperationen, Image-Transfer, BIC-Sicherung und lokale Einstellungen. Unter Windows werden native Speicherwerkzeuge und PowerShell-basierte Schnittstellen verwendet. Linux verwendet unter anderem `lsblk` und GNU Parted; macOS verwendet `diskutil`. Die Verfügbarkeit der Werkzeuge bestimmt die unterstützten Funktionen.
+The architecture separates graphical presentation from storage inventory, storage operations, image transfers, BIC backups and local settings. Windows uses native storage tools and PowerShell-based interfaces. Linux uses tools including `lsblk` and GNU Parted; macOS uses `diskutil`. Available platform utilities determine which operations are supported.
 
-SHA-256 wird für ausgewählte Integritätsprüfungen eingesetzt. Zielidentitätsprüfungen, Operationssperren und Bestätigungen sollen unbeabsichtigte oder konkurrierende Änderungen verhindern. BlackIce Core ist **Closed Source**. Der Quellcode wird nicht öffentlich zur Verfügung gestellt.
+SHA-256 is used for selected integrity checks. Target identity verification, operation locks and confirmation dialogs are intended to prevent accidental or competing changes.
 
-## Fehlerbehebung
+BlackIce Core is **closed-source software**. Its source code is not publicly available.
 
-| Problem | Empfohlene Prüfung |
+## Troubleshooting
+
+| Problem | Recommended checks |
 | --- | --- |
-| Laufwerk fehlt | Inventarmeldung prüfen und Übersicht aktualisieren |
-| Aktion nicht verfügbar | Zielauswahl, Schutzstatus, Betriebssystem und angezeigte Begründung prüfen |
-| Zugriff verweigert | Erforderliche Berechtigungen und laufende Vorgänge prüfen |
-| BIC- oder SHA-256-Fehler | Archiv nicht als verifiziert verwenden; unabhängige Sicherung prüfen |
-| Zielgröße stimmt nicht | Image-Umfang und tatsächliche Kapazität vergleichen |
-| ZIP-Erstellung fehlgeschlagen | Freien Speicher und gegebenenfalls den gemeldeten Original-BIC-Pfad prüfen |
-| Programm startet nicht | Release-Hinweise zur Laufzeit beachten und Programmversion sowie Fehlermeldung dokumentieren |
+| Missing drive | Review the inventory notice and refresh the overview |
+| Unavailable action | Check target selection, protection status, platform and displayed reason |
+| Access denied | Check required permissions and active operations |
+| BIC or SHA-256 error | Do not treat the archive as verified; check an independent backup |
+| Incorrect target size | Compare the image scope with actual device capacity |
+| ZIP creation failed | Check free space, destination path and any reported retained BIC file |
+| Application fails to start | Check release runtime requirements and document the error and version |
 
-Fehler können über die [GitHub Issues](../../issues) gemeldet werden, sofern der Bereich aktiviert ist. Hilfreich sind Programmversion, Betriebssystem, betroffene Funktion, genaue Fehlermeldung und reproduzierbare Beobachtungen. Bitte keine privaten Dateien, Rohsektordaten, vertraulichen Pfade oder Seriennummern öffentlich posten.
+Report issues through [GitHub Issues](../../issues), if enabled. Include the application version, operating system, affected feature, exact error message and reproducible observations. Do not publicly post private files, raw sector contents, confidential paths or device serial numbers.
 
-## Sicherheit und Datenschutz
+## Safety and privacy
 
-Start-, System-, EFI-, Wiederherstellungs- und schreibgeschützte Bereiche unterliegen besonderen Schutzprüfungen. Ein Warnhinweis ist keine Freigabe, diese Prüfungen zu umgehen. Die Anwendung prüft bei unterstützten Schreibvorgängen das Ziel erneut. Kein Schutzmechanismus kann sämtliche Ursachen von Datenverlust ausschließen.
+Boot, system, EFI, recovery and read-only areas are subject to special protection checks. A warning does not authorize bypassing those checks. Supported write operations revalidate the target before execution. No protection mechanism can eliminate all causes of data loss.
 
-Einstellungen und Vorgangsverlauf werden lokal gespeichert. Unter Windows befinden sie sich im Benutzerprofil unter `%LOCALAPPDATA%/BlackIceCore`. Image-Downloads greifen auf externe Anbieter zu. BIC-Archive und Informationsdateien können sensible Daten enthalten; sie müssen entsprechend geschützt aufbewahrt werden.
+Settings and operation history are stored locally. On Windows, these are located under `%LOCALAPPDATA%/BlackIceCore`. Image downloads access external providers. BIC archives and reports may contain sensitive information and must be stored securely.
 
-## Lizenz und Nutzungsbedingungen
+## License and terms of use
 
-**Copyright © 2026 Malte Speck. Alle Rechte vorbehalten.**
+**Copyright © 2026 Malte Speck. All rights reserved.**
 
-BlackIce Core ist proprietäre Software. Die Bereitstellung einer Programmversion auf GitHub macht die Software nicht zu Open Source und räumt keine Rechte am Quellcode ein.
+BlackIce Core is proprietary software. Availability of an application package on GitHub does not make it open source or grant rights to its source code.
 
-Die Nutzung der vom Urheber bereitgestellten Programmversion ist ausschließlich für persönliche, private und nichtkommerzielle Zwecke gestattet. Eine Weitergabe des offiziellen GitHub-Links ist zulässig. Geschäftliche, gewerbliche oder institutionelle Nutzung sowie Verkauf, Vermietung, Weiterverbreitung der Programmdateien und Veröffentlichung veränderter Fassungen bedürfen der vorherigen ausdrücklichen Zustimmung des Urhebers. Zwingende gesetzliche Rechte bleiben unberührt.
+Use of the application version provided by the copyright holder is permitted exclusively for personal, private and non-commercial purposes. Sharing the official GitHub link is permitted. Business, commercial or institutional use, sale, rental, redistribution of application files and publication of modified versions require prior express permission from the copyright holder. Mandatory statutory rights remain unaffected.
 
-Der Quellcode ist nicht öffentlich verfügbar. Für eingebundene Drittanbieterkomponenten gelten deren jeweilige Lizenzbedingungen unabhängig von diesen Nutzungsbedingungen.
+The source code is not publicly available. Third-party components remain subject to their respective licenses independently of these terms.
 
-Die Software wird ohne Zusicherung einer bestimmten Eignung, Fehlerfreiheit oder ununterbrochenen Verfügbarkeit bereitgestellt. **Die Benutzung erfolgt auf eigene Gefahr.** Gesetzlich zwingende Gewährleistungs- und Haftungsansprüche bleiben unberührt.
+The software is provided without a guarantee of fitness for a particular purpose, freedom from errors or uninterrupted availability. **Use at your own risk.** Mandatory statutory warranty and liability rights remain unaffected.
 
 ---
 
-**BlackIce Core** · Datenträgerverwaltung · BlackIce Media · BIC Images
+**BlackIce Core** · Disk Management · BlackIce Media · BIC Images
 
 © 2026 Malte Speck

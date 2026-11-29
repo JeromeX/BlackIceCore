@@ -4,7 +4,7 @@
 
 **Professionelle Datenträger-, Partitions- und Image-Verwaltung für den privaten Gebrauch.**
 
-![Version](https://img.shields.io/badge/Version-1.10.47-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.76-087BC1)
 ![Technologie](https://img.shields.io/badge/.NET-10-512BD4)
 ![Oberfläche](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![Lizenz](https://img.shields.io/badge/Lizenz-Nur%20Privatnutzung-B42339)
@@ -17,19 +17,17 @@ BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, L
 > [!CAUTION]
 > **Benutzung auf eigene Gefahr!** Datenträgeroperationen können Daten unwiederbringlich zerstören oder ein Betriebssystem unbrauchbar machen. Sichere wichtige Daten vor Änderungen auf einem anderen physischen Datenträger. Prüfe jedes Ziel sorgfältig. Nicht abbrechbare Vorgänge dürfen nicht durch Ausschalten oder Entfernen des Mediums unterbrochen werden.
 
-## Neu in 1.10.47
+## Neu in 1.10.76
 
-- BIC-Wiederherstellung ganzer Datenträger auf kompatible Ziele gleicher oder größerer Kapazität; kleinere Ziele bleiben gesperrt.
-- Grafischer Vergleich von Imagegröße, Zielkapazität und verbleibendem Speicher.
-- Sektorbasierte Wiederherstellung der ursprünglichen Partitionen und Dateisysteme. GPT-Metadaten werden bei größeren Zielen angepasst; zusätzlicher Speicher bleibt nicht zugewiesen.
-- FAT (FAT16) für geeignete Windows-Volumes mit konservativer Größenbegrenzung von 2 GiB.
-- Verbesserte Behandlung leerer RAW-Datenträger bei Initialisierung, Formatierung und Löschung des gesamten Datenträgers.
-- Detailliertere Windows-Fehlermeldungen im Ergebnisdialog und Vorgangsverlauf.
-- Integriertes Handbuch aktualisiert; Integritätsprüfungen und Systemdatenträgerschutz bleiben aktiv.
+- Oberer Button zum sicheren Auswerfen geeigneter Wechseldatenträger; Start- und Systemdatenträger bleiben gesperrt. Bestätigung, Identitätsprüfung und Aktualisierung.
+- Einklappbare farbige Navigation und moderne Register Parameter, BlackIce Media und BIC Images.
+- Versteckte Volumes ohne Formatierung wieder einblenden. BOOT-/EFI-/OS-Kennzeichnungen zeigen erkannte Startdateien oder Systemrollen, keine garantierte Bootfähigkeit.
+- Grafische Größenänderung mit Live-Zielgröße, automatischer Vormerkung und exakten Bytegrenzen für maximale Windows-Erweiterung. Verschieben des Partitionsanfangs nicht implementiert.
+- Kostenlose Privatlizenz: sieben Tage Testphase, .bicreq-E-Mail-Anhang, signierte .biclic-Datei, lokale Aktivierung/Deaktivierung und eingebetteter RSA-Prüfschlüssel. Keine Kaufoption.
+- BIC-Gesamtdatenträgerimages erhalten Bootsektoren, MBR/GPT und EFI-/Systempartitionen. Neue Images dokumentieren logische Sektorgröße und lehnen inkompatible Ziele ab. Firmware-NVRAM wird nicht erfasst.
+- Breiteres zweisprachiges Offline-Handbuch mit 31 Kapiteln und Suche.
 
-**Prüfstatus:** Windows-Build und Laufzeittests von 1.10.47 stehen noch aus. Ob der zuvor gemeldete BIC-E/A-Fehler behoben ist, wurde noch nicht bestätigt.
-
-Die Versionsangabe bezeichnet den aktuellen Entwicklungsstand. Verfügbare Downloads und deren Prüfstatus sind den jeweiligen [Releases](../../releases) zu entnehmen.
+**Prüfstatus:** Lokale Lizenzaktivierung in 1.10.70 und Funktion von 1.10.75 wurden vom Nutzer bestätigt. Windows-Build und praktischer Auswurftest von 1.10.76 stehen aus. Downloads siehe [Releases](../../releases).
 
 ## Inhaltsverzeichnis
 
@@ -68,8 +66,8 @@ Die tatsächliche Verfügbarkeit hängt vom Betriebssystem, dem Dateisystem, dem
 
 ## Benutzeroberfläche
 
-- **Linke Navigation:** Zugriff auf Laufwerke, Partitionsfunktionen, BlackIce Media, Wartung, Verlauf, Einstellungen sowie Handbuch & Hilfe.
-- **Obere Schnellaktionen:** Laufwerksinformationen, Laufwerksgesundheit, Schnellformatierung, Quick Erase, Funktionsbereich und Aktualisierung.
+- **Linke Navigation:** sieben farbige aufklappbare Kategorien und einklappbare Symbolleiste.
+- **Obere Symbolleiste:** Laufwerksinformationen, Gesundheit, Schnellformatierung, Schnell löschen, Sicher auswerfen, Funktionen und Aktualisieren.
 - **Datenträgerkarten:** Farbige Kennzeichnung der Laufwerke, Kapazitätsangaben und gemeldeter Gesundheitszustand.
 - **Partitionsgrafik:** Proportionale Darstellung der Partitionen; die Flächenfüllung visualisiert bekannte Speicherbelegung. Kleine Partitionen können zur Lesbarkeit vergrößert dargestellt werden.
 - **Rechter Funktionsbereich:** Register für Aktionen, BlackIce Media und BIC Images; über einen farbigen Ziehgriff horizontal verstellbar.
@@ -94,7 +92,7 @@ Mit **Neu laden** wird die Bestandsaufnahme aktualisiert. Unter Windows wird die
 
 BlackIce Core zeigt geeigneten nicht zugewiesenen Speicher, unterstützt eine Größenangabe in GB und bietet eine grafische Vorschau bei Größenänderungen. Der Maximum-Button übernimmt die ermittelte Grenze. Nicht zugewiesener Speicher außerhalb einer Partition ist nicht mit freiem Speicher innerhalb eines Dateisystems gleichzusetzen.
 
-Bei der Größenänderung bezeichnet die Eingabe die **Änderung** in GB, nicht die endgültige Kapazität. Die Live-Vorschau stellt, soweit zuverlässig möglich, die geplante Größe und den entstehenden freien Bereich dar. Die tatsächliche Änderung unterliegt den Grenzen des Dateisystems und der Partitionsgeometrie.
+Bei der Größenänderung bezeichnet die Eingabe die **Änderung** in GB, nicht die endgültige Kapazität. Geeignete Partitionen zeigen Ziehgriffe mit Live-Zielgröße; Loslassen oder Maximum merkt die Änderung vor. Die Grafik zeigt bestätigte Größen. Windows nutzt unterstützte Bytegrenzen und angrenzenden freien Speicher. FAT/FAT32/exFAT werden von der Windows-Engine nicht skaliert. Linux/macOS nutzen vorhandene native Funktionen.
 
 ### Formatierung
 
@@ -162,6 +160,8 @@ Die Anwendung unterscheidet Rohimages mit eigenem Partitionslayout und geeignete
 
 Ein BIC enthält den gesamten gesicherten Sektorbereich und nicht nur belegte Dateien. Auch freie Speicherbereiche und möglicherweise darin verbliebene Daten können enthalten sein. Ein BIC ist weder ein ISO-Installationsmedium noch ein gewöhnliches Dateiarchiv. Bei einer laufenden Anwendung können sich Quelldaten während der Sicherung ändern; ein konsistenter Anwendungssnapshot wird nicht erstellt.
 
+Gesamtdatenträgerimages enthalten auch Bootsektoren und EFI-/Systempartitionen. Neue Images dokumentieren logische Sektorgröße und Startmerkmale; abweichende logische Sektorgrößen werden abgelehnt. Firmware-NVRAM ist nicht enthalten. Startfähigkeit separat prüfen.
+
 ### ZIP-Archiv und Informationsdatei
 
 Neue BIC-Sicherungen werden als ZIP-Archiv ausgegeben:
@@ -206,9 +206,13 @@ Der lokale Vorgangsverlauf enthält bis zu 100 Einträge mit Zeit, Ziel, Aktion 
 
 ## Handbuch und Einstellungen
 
-Über **Handbuch & Hilfe** in der linken Navigation steht ein integriertes Offline-Handbuch mit 27 Kapiteln in deutscher und englischer Sprache zur Verfügung. Es enthält Funktionsbeschreibungen, Bedienhinweise, Sicherheitsinformationen, Fehlerbehebung und sieben ausführliche BIC-Kapitel.
+Über **Handbuch & Hilfe** in der linken Navigation steht ein integriertes Offline-Handbuch mit 31 Kapiteln in deutscher und englischer Sprache zur Verfügung. Es enthält Funktionsbeschreibungen, Bedienhinweise, Sicherheitsinformationen, Fehlerbehebung und acht ausführliche BIC-Kapitel.
 
 Die Einstellungen verwalten unter anderem das Schließverhalten: Das Hauptfenster kann beim Schließen vollständig beendet oder in den Infobereich minimiert werden. Laufende Vorgänge können das Beenden vorübergehend sperren. Sprache, Fensterpositionen und Fenstergrößen werden lokal gespeichert.
+
+### Kostenlose Privatlizenz
+
+Der Lizenzmanager befindet sich unter Verwaltung & Hilfe. Nach sieben Testtagen bleiben Übersicht, Aktualisierung und Lizenzmanager verfügbar. Vorname, Nachname, E-Mail und Hardware-ID werden in einer .bicreq-Anfrage erfasst. Die Datei ist einem EML-Entwurf angehängt; diesen selbst prüfen und versenden. Bei fehlender EML-Unterstützung manuell anhängen. Die signierte .biclic importieren und lokal aktivieren. Kundenversionen enthalten den öffentlichen Prüfschlüssel. Deaktivierung ist lokal, kein zentraler Offline-Widerruf. Anfrage und Lizenz enthalten unverschlüsselte personenbezogene Daten.
 
 ## Systemanforderungen
 

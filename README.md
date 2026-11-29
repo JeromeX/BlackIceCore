@@ -4,7 +4,7 @@
 
 **English** · [Deutsch](README.de.md)
 
-![Version](https://img.shields.io/badge/Version-1.10.47-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.76-087BC1)
 ![Technology](https://img.shields.io/badge/.NET-10-512BD4)
 ![Interface](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![License](https://img.shields.io/badge/License-Private%20Use%20Only-B42339)
@@ -17,19 +17,17 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 > [!CAUTION]
 > **Use at your own risk.** Storage operations may permanently destroy data or render an operating system unusable. Back up important files on a separate physical disk and carefully verify every target. Do not interrupt non-cancellable operations by powering off or removing the device.
 
-## What's new in 1.10.47
+## What's new in 1.10.76
 
-- Whole-disk BIC restoration supports compatible targets of equal or greater capacity; smaller targets remain blocked.
-- Graphical comparison of image size, target capacity and remaining space.
-- Sector-based restoration preserves the original partitions and file systems. GPT metadata is adapted for larger targets; additional space remains unallocated.
-- FAT (FAT16) support for eligible Windows volumes, with a conservative 2 GiB size limit.
-- Improved handling of empty RAW disks during initialization, formatting and whole-disk deletion.
-- More detailed Windows operation errors in result dialogs and operation history.
-- Updated integrated manual; existing integrity and system-disk protections remain active.
+- Safe eject shortcut in the top toolbar for eligible removable drives; boot and system disks remain protected. Confirmation, identity verification and inventory refresh.
+- Collapsible color-coded navigation and modern Parameters, BlackIce Media and BIC Images tabs.
+- Hidden volumes can be shown again without formatting. BOOT/EFI/OS markers identify detected boot files or system roles, not guaranteed bootability.
+- Graphical resizing with live target sizes, automatic queuing and exact supported byte limits for maximum Windows extension. Partition-start relocation is not supported.
+- Free personal licensing: seven-day trial, .bicreq email attachment, signed .biclic import, local activation/deactivation and embedded RSA public key. No purchase option.
+- Full-disk BIC backups preserve boot sectors, MBR/GPT and EFI/system partitions. New images record logical sector size and reject incompatible targets. Firmware NVRAM is not captured.
+- Wider bilingual searchable offline manual with 31 chapters.
 
-**Validation status:** Windows build and runtime testing of 1.10.47 are pending. The previously reported BIC I/O failure has not yet been confirmed resolved.
-
-The version badge identifies the current development version. See [Releases](../../releases) for published downloads and their validation status.
+**Validation:** Local license activation in 1.10.70 and operation of 1.10.75 were reported successful by the user. The Windows build and live safe-eject test of 1.10.76 are pending. See [Releases](../../releases) for published downloads.
 
 ## Contents
 
@@ -68,11 +66,11 @@ Availability depends on the operating system, file system, detected device and p
 
 ## User interface
 
-- **Left navigation:** drives, partition functions, BlackIce Media, maintenance, history, settings and help.
-- **Top toolbar:** drive information, drive health, Quick Format, Quick Erase, functions panel and refresh.
+- **Left navigation:** seven color-coded expandable categories and collapsible icon rail.
+- **Top toolbar:** drive information, health, Quick Format, Quick Erase, safe eject, functions and refresh.
 - **Drive cards:** color-coded devices, capacity and reported health.
 - **Partition map:** proportional partition blocks with area fills representing known storage usage. Very small partitions may be enlarged for legibility.
-- **Right functions panel:** Actions, BlackIce Media and BIC Images, with a draggable horizontal splitter.
+- **Right functions panel:** Parameters, BlackIce Media and BIC Images, with a draggable horizontal splitter.
 - **Volume drawer:** collapsible volume and file system table with adjustable height.
 - **Dialogs:** graphical target summaries, safety warnings, animated activity indicators and operation results.
 
@@ -94,7 +92,7 @@ Use **Refresh** to update the inventory. On Windows, connecting or disconnecting
 
 BlackIce Core displays suitable unallocated space and supports size inputs in GB. The Maximum button uses the detected limit. Unallocated disk space is different from free space inside a file system.
 
-For resize operations, the input represents the **change in size**, not the final partition capacity. Where reliable information is available, the live preview displays the planned partition size and resulting unallocated space. Actual changes depend on file system limits and partition geometry.
+For resizing, the input represents the **change in size**, not final capacity. Eligible partitions show drag handles with a live target size; release or Maximum queues the change. The map shows confirmed sizes. Windows uses supported byte limits and contiguous free space. FAT/FAT32/exFAT resizing is not supported by the Windows engine. Linux/macOS use existing native functions.
 
 ### Formatting
 
@@ -164,6 +162,8 @@ The application distinguishes raw images containing their own partition layout f
 
 A BIC image contains the complete captured sector range rather than only allocated files. Free areas and residual data may be included. It is neither an installation ISO nor a conventional file archive. Source data may change while a live system is running; the backup does not create an application-consistent snapshot.
 
+Full-disk images also include boot sectors and EFI/system partitions. New images record logical sector size and boot indicators; restoration rejects mismatched logical sector sizes. Firmware NVRAM is not captured. Bootability must be tested separately.
+
 ### ZIP archive structure
 
 New backups are packaged as ZIP archives:
@@ -205,15 +205,19 @@ Maintain independent copies of important backups. Successful creation alone is n
 
 ## Operation queue and history
 
-The Actions panel records the target and parameters of queued operations. Entries are processed sequentially with identity revalidation and required confirmations. A failure or cancellation stops further processing. **Stop after current operation** leaves pending entries intact without interrupting the active operation.
+The Parameters panel records the target and parameters of queued operations. Entries are processed sequentially with identity revalidation and required confirmations. A failure or cancellation stops further processing. **Stop after current operation** leaves pending entries intact without interrupting the active operation.
 
 The local operation history contains up to 100 entries including time, target, operation and outcome. Search and success/failure filters assist troubleshooting.
 
 ## Manual and settings
 
-**Manual & Help** provides an integrated searchable offline manual containing 27 chapters in English and German, including seven dedicated BIC chapters. It covers functionality, usage, safety and troubleshooting.
+**Manual & Help** provides an integrated searchable offline manual containing 31 chapters in English and German, including eight dedicated BIC chapters. It covers functionality, usage, safety and troubleshooting.
 
 Settings include the behavior of the main window when closed: exit the application or minimize to the notification area. Active operations may temporarily prevent exiting. Language preferences, window sizes and positions are stored locally.
+
+### Free personal license
+
+The License Manager is under Management & help. After seven trial days, overview, refresh and licensing remain available. Request a free license using first name, last name, email and hardware ID. The .bicreq request is attached to an EML draft; review and send manually. If EML is unsupported, attach the file manually. Import the signed .biclic and activate locally. Customer builds include the public verification key. Offline deactivation is local, not central revocation. Request and license files contain unencrypted personal data.
 
 ## System requirements
 

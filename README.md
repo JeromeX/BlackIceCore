@@ -19,6 +19,8 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 
 ## What's new in 1.10.80 (Release Candidate)
 
+- Revised safe eject: a rejected device-level request (PnP veto 8) may be retried on a uniquely associated USB parent with one child. Busy-device vetoes and system protection remain in force. Physical Windows testing is pending.
+- Installer build also produces a portable Windows x64 ZIP with the same single-file executable, icon and third-party notices.
 - Windows x64 installer with framework-dependent single-file publishing: managed dependencies bundled into BlackIceCore.exe, native libraries extracted when needed.
 - Separate third-party license and copyright notices in ThirdPartyNotices; the build blocks installer generation when required license texts cannot be collected.
 - Corrected Avalonia 12.0.0 license retrieval to use the upstream licence.md and NOTICE.md files; Inter font licensing is handled separately.

@@ -4,7 +4,7 @@
 
 **English** · [Deutsch](README.de.md)
 
-![Version](https://img.shields.io/badge/Version-1.10.76-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.77-087BC1)
 ![Technology](https://img.shields.io/badge/.NET-10-512BD4)
 ![Interface](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![License](https://img.shields.io/badge/License-Private%20Use%20Only-B42339)
@@ -17,8 +17,9 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 > [!CAUTION]
 > **Use at your own risk.** Storage operations may permanently destroy data or render an operating system unusable. Back up important files on a separate physical disk and carefully verify every target. Do not interrupt non-cancellable operations by powering off or removing the device.
 
-## What's new in 1.10.76
+## What's new in 1.10.77
 
+- Fixed a C# syntax error (CS1003) in the integrated handbook introduced in 1.10.76. No other functional changes.
 - Safe eject shortcut in the top toolbar for eligible removable drives; boot and system disks remain protected. Confirmation, identity verification and inventory refresh.
 - Collapsible color-coded navigation and modern Parameters, BlackIce Media and BIC Images tabs.
 - Hidden volumes can be shown again without formatting. BOOT/EFI/OS markers identify detected boot files or system roles, not guaranteed bootability.
@@ -27,7 +28,7 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 - Full-disk BIC backups preserve boot sectors, MBR/GPT and EFI/system partitions. New images record logical sector size and reject incompatible targets. Firmware NVRAM is not captured.
 - Wider bilingual searchable offline manual with 31 chapters.
 
-**Validation:** Local license activation in 1.10.70 and operation of 1.10.75 were reported successful by the user. The Windows build and live safe-eject test of 1.10.76 are pending. See [Releases](../../releases) for published downloads.
+**Validation:** Version 1.10.77 is the accepted development build. Local license activation in 1.10.70 and operation of 1.10.75 were reported successful. No comprehensive Windows regression test or separate live safe-eject test has been documented. See [Releases](../../releases) for published downloads.
 
 ## Contents
 

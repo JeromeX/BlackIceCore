@@ -19,6 +19,7 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 
 ## What's new in 1.10.80 (Release Candidate)
 
+- Redesigned bilingual activity overlay with a distinct inventory-refresh state, indeterminate animation, developer portrait, free-license notice and GitHub address. The animation indicates activity rather than measured progress. Windows visual testing is pending.
 - Revised safe eject: a rejected device-level request (PnP veto 8) may be retried on a uniquely associated USB parent with one child. Busy-device vetoes and system protection remain in force. Physical Windows testing is pending.
 - Installer build also produces a portable Windows x64 ZIP with the same single-file executable, icon and third-party notices.
 - Windows x64 installer with framework-dependent single-file publishing: managed dependencies bundled into BlackIceCore.exe, native libraries extracted when needed.

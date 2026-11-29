@@ -4,7 +4,7 @@
 
 **English** · [Deutsch](README.de.md)
 
-![Version](https://img.shields.io/badge/Version-1.10.77-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.80-087BC1)
 ![Technology](https://img.shields.io/badge/.NET-10-512BD4)
 ![Interface](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![License](https://img.shields.io/badge/License-Private%20Use%20Only-B42339)
@@ -17,7 +17,14 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 > [!CAUTION]
 > **Use at your own risk.** Storage operations may permanently destroy data or render an operating system unusable. Back up important files on a separate physical disk and carefully verify every target. Do not interrupt non-cancellable operations by powering off or removing the device.
 
-## What's new in 1.10.77
+## What's new in 1.10.80 (Release Candidate)
+
+- Windows x64 installer with framework-dependent single-file publishing: managed dependencies bundled into BlackIceCore.exe, native libraries extracted when needed.
+- Separate third-party license and copyright notices in ThirdPartyNotices; the build blocks installer generation when required license texts cannot be collected.
+- Corrected Avalonia 12.0.0 license retrieval to use the upstream licence.md and NOTICE.md files; Inter font licensing is handled separately.
+- Updated Inno Setup architecture identifier to x64os.
+
+### Earlier improvements (1.10.48–1.10.77)
 
 - Fixed a C# syntax error (CS1003) in the integrated handbook introduced in 1.10.76. No other functional changes.
 - Safe eject shortcut in the top toolbar for eligible removable drives; boot and system disks remain protected. Confirmation, identity verification and inventory refresh.
@@ -28,7 +35,7 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 - Full-disk BIC backups preserve boot sectors, MBR/GPT and EFI/system partitions. New images record logical sector size and reject incompatible targets. Firmware NVRAM is not captured.
 - Wider bilingual searchable offline manual with 31 chapters.
 
-**Validation:** Version 1.10.77 is the accepted development build. Local license activation in 1.10.70 and operation of 1.10.75 were reported successful. No comprehensive Windows regression test or separate live safe-eject test has been documented. See [Releases](../../releases) for published downloads.
+**Validation:** 1.10.78 compiled successfully as a single-file Windows x64 executable and installer, with embedded license key verification. 1.10.79 compiled but installer creation was blocked by missing upstream notices. Version 1.10.80 is a release candidate; successful installer generation, review of the complete notices and installation/activation testing remain pending. No comprehensive regression test or legal certification is claimed. See [Releases](../../releases) for published downloads.
 
 ## Contents
 
@@ -225,7 +232,7 @@ The License Manager is under Management & help. After seven trial days, overview
 | Component | Requirement |
 | --- | --- |
 | Operating system | Windows; native subsets are implemented for Linux and macOS. Check published release packages. |
-| Runtime | Compatible .NET 10 Runtime, unless bundled with the release |
+| Runtime | .NET 10 Runtime (required for the framework-dependent Windows x64 single-file installer) |
 | Permissions | Administrator or root authorization for operations requiring it |
 | Storage | Sufficient space for downloads, images, backups and temporary files |
 | Additional tools | Platform-specific storage and file system utilities and, where required, extraction software |
@@ -273,7 +280,7 @@ BlackIce Core is proprietary software. Availability of an application package on
 
 Use of the application version provided by the copyright holder is permitted exclusively for personal, private and non-commercial purposes. Sharing the official GitHub link is permitted. Business, commercial or institutional use, sale, rental, redistribution of application files and publication of modified versions require prior express permission from the copyright holder. Mandatory statutory rights remain unaffected.
 
-The source code is not publicly available. Third-party components remain subject to their respective licenses independently of these terms.
+The source code is not publicly available. Third-party components remain subject to their respective licenses independently of these terms. The installer retains third-party notices in ThirdPartyNotices. These notices remain applicable to bundled dependencies; the application's own license does not replace them.
 
 The software is provided without a guarantee of fitness for a particular purpose, freedom from errors or uninterrupted availability. **Use at your own risk.** Mandatory statutory warranty and liability rights remain unaffected.
 

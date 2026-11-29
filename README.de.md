@@ -19,6 +19,8 @@ BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, L
 
 ## Neu in 1.10.80 (Release Candidate)
 
+- Überarbeiteter sicherer Auswurf: Bei PnP-Sperrgrund 8 ist ein erneuter Versuch über ein eindeutig zugeordnetes USB-Elterngerät mit einem Kind möglich. Zugriffssperren und Systemschutz bleiben aktiv. Praktischer Windows-Test steht aus.
+- Installer-Build erzeugt zusätzlich ein portables Windows-x64-ZIP mit derselben Single-File-EXE, Icon und Drittanbieterhinweisen.
 - Windows-x64-Installer mit frameworkabhängigem Single-File-Publishing: verwaltete Abhängigkeiten in BlackIceCore.exe gebündelt, native Bibliotheken bei Bedarf extrahiert.
 - Separate Drittanbieter-Lizenz- und Urheberrechtshinweise in ThirdPartyNotices; die Installer-Erstellung wird bei fehlenden erforderlichen Lizenztexten gesperrt.
 - Abruf der Avalonia-12.0.0-Originaldateien licence.md und NOTICE.md korrigiert; Inter-Schriftlizenz separat berücksichtigt.

@@ -17,6 +17,12 @@ BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, L
 > [!CAUTION]
 > **Benutzung auf eigene Gefahr!** Datenträgeroperationen können Daten unwiederbringlich zerstören oder ein Betriebssystem unbrauchbar machen. Sichere wichtige Daten vor Änderungen auf einem anderen physischen Datenträger. Prüfe jedes Ziel sorgfältig. Nicht abbrechbare Vorgänge dürfen nicht durch Ausschalten oder Entfernen des Mediums unterbrochen werden.
 
+## Screenshots
+
+[![Laufwerksübersicht](docs/screenshots/drive-overview.png)](docs/screenshots/README.md)
+
+Alle 16 Bilder findest du in der [Screenshot-Galerie](docs/screenshots/README.md).
+
 ## Neu in 1.10.80 (Release Candidate)
 
 - Modernisierter zweisprachiger Aktivitätshinweis mit eigenem Aktualisierungsmodus, animierter Aktivitätsleiste, Entwicklerfoto, Privatlizenzhinweis und GitHub-Adresse. Die Animation zeigt Aktivität statt gemessenen Fortschritts. Visueller Windows-Test steht aus.

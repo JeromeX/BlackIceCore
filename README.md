@@ -17,6 +17,12 @@ BlackIce Core combines graphical disk management, partition operations, drive di
 > [!CAUTION]
 > **Use at your own risk.** Storage operations may permanently destroy data or render an operating system unusable. Back up important files on a separate physical disk and carefully verify every target. Do not interrupt non-cancellable operations by powering off or removing the device.
 
+## Screenshots
+
+[![Drive overview](docs/screenshots/drive-overview.png)](docs/screenshots/README.md)
+
+See all 16 screenshots in the [screenshot gallery](docs/screenshots/README.md).
+
 ## What's new in 1.10.80 (Release Candidate)
 
 - Redesigned bilingual activity overlay with a distinct inventory-refresh state, indeterminate animation, developer portrait, free-license notice and GitHub address. The animation indicates activity rather than measured progress. Windows visual testing is pending.

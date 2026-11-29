@@ -4,7 +4,7 @@
 
 **Professionelle Datenträger-, Partitions- und Image-Verwaltung für den privaten Gebrauch.**
 
-![Version](https://img.shields.io/badge/Version-1.10.77-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.80-087BC1)
 ![Technologie](https://img.shields.io/badge/.NET-10-512BD4)
 ![Oberfläche](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![Lizenz](https://img.shields.io/badge/Lizenz-Nur%20Privatnutzung-B42339)
@@ -17,7 +17,14 @@ BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, L
 > [!CAUTION]
 > **Benutzung auf eigene Gefahr!** Datenträgeroperationen können Daten unwiederbringlich zerstören oder ein Betriebssystem unbrauchbar machen. Sichere wichtige Daten vor Änderungen auf einem anderen physischen Datenträger. Prüfe jedes Ziel sorgfältig. Nicht abbrechbare Vorgänge dürfen nicht durch Ausschalten oder Entfernen des Mediums unterbrochen werden.
 
-## Neu in 1.10.77
+## Neu in 1.10.80 (Release Candidate)
+
+- Windows-x64-Installer mit frameworkabhängigem Single-File-Publishing: verwaltete Abhängigkeiten in BlackIceCore.exe gebündelt, native Bibliotheken bei Bedarf extrahiert.
+- Separate Drittanbieter-Lizenz- und Urheberrechtshinweise in ThirdPartyNotices; die Installer-Erstellung wird bei fehlenden erforderlichen Lizenztexten gesperrt.
+- Abruf der Avalonia-12.0.0-Originaldateien licence.md und NOTICE.md korrigiert; Inter-Schriftlizenz separat berücksichtigt.
+- Inno-Setup-Architekturkennung auf x64os aktualisiert.
+
+### Frühere Verbesserungen (1.10.48–1.10.77)
 
 - Syntaxfehler CS1003 im integrierten Handbuch aus Version 1.10.76 korrigiert. Keine weiteren Funktionsänderungen.
 - Oberer Button zum sicheren Auswerfen geeigneter Wechseldatenträger; Start- und Systemdatenträger bleiben gesperrt. Bestätigung, Identitätsprüfung und Aktualisierung.
@@ -28,7 +35,7 @@ BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, L
 - BIC-Gesamtdatenträgerimages erhalten Bootsektoren, MBR/GPT und EFI-/Systempartitionen. Neue Images dokumentieren logische Sektorgröße und lehnen inkompatible Ziele ab. Firmware-NVRAM wird nicht erfasst.
 - Breiteres zweisprachiges Offline-Handbuch mit 31 Kapiteln und Suche.
 
-**Prüfstatus:** Version 1.10.77 ist der akzeptierte Entwicklungsstand. Die lokale Lizenzaktivierung in 1.10.70 und die Funktion von 1.10.75 wurden bestätigt. Ein vollständiger Windows-Regressionstest und ein separater praktischer Auswurftest sind nicht dokumentiert. Downloads siehe [Releases](../../releases).
+**Prüfstatus:** 1.10.78 wurde erfolgreich als Windows-x64-Single-File-EXE und Installer kompiliert; der eingebettete Lizenzprüfschlüssel wurde verifiziert. 1.10.79 kompilierte, die Installer-Erstellung wurde jedoch wegen fehlender Lizenztexte gesperrt. 1.10.80 ist ein Release Candidate. Erfolgreicher Installer-Build, Vollständigkeitsprüfung der Lizenzhinweise sowie Installations- und Aktivierungstest stehen aus. Keine umfassende Regressionsprüfung oder rechtliche Freigabe zugesichert. Downloads siehe [Releases](../../releases).
 
 ## Inhaltsverzeichnis
 
@@ -220,7 +227,7 @@ Der Lizenzmanager befindet sich unter Verwaltung & Hilfe. Nach sieben Testtagen 
 | Komponente | Voraussetzung |
 | --- | --- |
 | Betriebssystem | Windows; native Teilfunktionen für Linux und macOS sind implementiert. Beachte die tatsächlich bereitgestellten Release-Pakete. |
-| Laufzeit | Passende .NET 10 Runtime, sofern im jeweiligen Paket nicht enthalten |
+| Laufzeit | .NET 10 Runtime (für den frameworkabhängigen Windows-x64-Single-File-Installer erforderlich) |
 | Berechtigungen | Administrator- oder Root-Freigabe für erforderliche Datenträgeroperationen |
 | Speicher | Ausreichend freier Platz für Downloads, Images, Sicherungen und temporäre Dateien |
 | Zusätzliche Werkzeuge | Je nach Betriebssystem und Funktion native Speicher- oder Dateisystemwerkzeuge sowie gegebenenfalls Entpackprogramme |
@@ -266,7 +273,7 @@ BlackIce Core ist proprietäre Software. Die Bereitstellung einer Programmversio
 
 Die Nutzung der vom Urheber bereitgestellten Programmversion ist ausschließlich für persönliche, private und nichtkommerzielle Zwecke gestattet. Eine Weitergabe des offiziellen GitHub-Links ist zulässig. Geschäftliche, gewerbliche oder institutionelle Nutzung sowie Verkauf, Vermietung, Weiterverbreitung der Programmdateien und Veröffentlichung veränderter Fassungen bedürfen der vorherigen ausdrücklichen Zustimmung des Urhebers. Zwingende gesetzliche Rechte bleiben unberührt.
 
-Der Quellcode ist nicht öffentlich verfügbar. Für eingebundene Drittanbieterkomponenten gelten deren jeweilige Lizenzbedingungen unabhängig von diesen Nutzungsbedingungen.
+Der Quellcode ist nicht öffentlich verfügbar. Für eingebundene Drittanbieterkomponenten gelten deren jeweilige Lizenzbedingungen unabhängig von diesen Nutzungsbedingungen. Der Installer enthält Drittanbieterhinweise im Ordner ThirdPartyNotices. Diese gelten auch für gebündelte Abhängigkeiten und werden nicht durch die eigene Anwendungslizenz ersetzt.
 
 Die Software wird ohne Zusicherung einer bestimmten Eignung, Fehlerfreiheit oder ununterbrochenen Verfügbarkeit bereitgestellt. **Die Benutzung erfolgt auf eigene Gefahr.** Gesetzlich zwingende Gewährleistungs- und Haftungsansprüche bleiben unberührt.
 

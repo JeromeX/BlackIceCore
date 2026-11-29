@@ -4,7 +4,7 @@
 
 **Professionelle Datenträger-, Partitions- und Image-Verwaltung für den privaten Gebrauch.**
 
-![Version](https://img.shields.io/badge/Version-1.10.76-087BC1)
+![Version](https://img.shields.io/badge/Version-1.10.77-087BC1)
 ![Technologie](https://img.shields.io/badge/.NET-10-512BD4)
 ![Oberfläche](https://img.shields.io/badge/UI-Avalonia%2012-7251BA)
 ![Lizenz](https://img.shields.io/badge/Lizenz-Nur%20Privatnutzung-B42339)
@@ -17,8 +17,9 @@ BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, L
 > [!CAUTION]
 > **Benutzung auf eigene Gefahr!** Datenträgeroperationen können Daten unwiederbringlich zerstören oder ein Betriebssystem unbrauchbar machen. Sichere wichtige Daten vor Änderungen auf einem anderen physischen Datenträger. Prüfe jedes Ziel sorgfältig. Nicht abbrechbare Vorgänge dürfen nicht durch Ausschalten oder Entfernen des Mediums unterbrochen werden.
 
-## Neu in 1.10.76
+## Neu in 1.10.77
 
+- Syntaxfehler CS1003 im integrierten Handbuch aus Version 1.10.76 korrigiert. Keine weiteren Funktionsänderungen.
 - Oberer Button zum sicheren Auswerfen geeigneter Wechseldatenträger; Start- und Systemdatenträger bleiben gesperrt. Bestätigung, Identitätsprüfung und Aktualisierung.
 - Einklappbare farbige Navigation und moderne Register Parameter, BlackIce Media und BIC Images.
 - Versteckte Volumes ohne Formatierung wieder einblenden. BOOT-/EFI-/OS-Kennzeichnungen zeigen erkannte Startdateien oder Systemrollen, keine garantierte Bootfähigkeit.
@@ -27,7 +28,7 @@ BlackIce Core vereint grafische Datenträgerverwaltung, Partitionsbearbeitung, L
 - BIC-Gesamtdatenträgerimages erhalten Bootsektoren, MBR/GPT und EFI-/Systempartitionen. Neue Images dokumentieren logische Sektorgröße und lehnen inkompatible Ziele ab. Firmware-NVRAM wird nicht erfasst.
 - Breiteres zweisprachiges Offline-Handbuch mit 31 Kapiteln und Suche.
 
-**Prüfstatus:** Lokale Lizenzaktivierung in 1.10.70 und Funktion von 1.10.75 wurden vom Nutzer bestätigt. Windows-Build und praktischer Auswurftest von 1.10.76 stehen aus. Downloads siehe [Releases](../../releases).
+**Prüfstatus:** Version 1.10.77 ist der akzeptierte Entwicklungsstand. Die lokale Lizenzaktivierung in 1.10.70 und die Funktion von 1.10.75 wurden bestätigt. Ein vollständiger Windows-Regressionstest und ein separater praktischer Auswurftest sind nicht dokumentiert. Downloads siehe [Releases](../../releases).
 
 ## Inhaltsverzeichnis
 

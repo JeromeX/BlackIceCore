@@ -1,40 +1,36 @@
-BLACKICE CORE — PROPRIETARY SOFTWARE LICENSE
-Copyright © 2026 Malte Speck. All rights reserved.
+BlackIceCore
+Proprietary Freeware License – Private Use Only
 
-ENGLISH — TERMS OF USE
+Copyright (c) 2026 Malte Speck (JeromeX).
+All rights reserved.
 
-1. License grant
-The copyright holder permits the use of officially supplied BlackIce Core application packages exclusively for personal, private and non-commercial purposes.
+1. Private Use
+Permission is granted to install and use the software
+free of charge for personal, non-commercial purposes only.
 
-2. Restrictions
-Business, commercial and institutional use, sale, rental, redistribution of application files and publication of modified versions require the prior express permission of the copyright holder. Sharing the official GitHub repository link is permitted.
+2. Commercial Use
+Commercial, professional, business and organizational
+use is prohibited without prior written permission.
 
-3. Closed source
-BlackIce Core is proprietary software. Its source code is not publicly available. Publication of documentation or application packages does not grant a license to the source code or transfer ownership of intellectual property rights.
+3. Closed Source
+The proprietary software is closed-source.
+No right to access the proprietary source code is granted.
+The software is not licensed as open-source software.
 
-4. Third-party components
-Third-party components remain subject to their respective license terms. Nothing in this license restricts rights separately granted under those licenses.
+4. Restrictions
+Modification, redistribution, resale, sublicensing and
+reverse engineering of proprietary components are prohibited
+except where expressly permitted by applicable law.
 
-5. Safety and liability
-Storage operations may result in permanent data loss or an unusable operating system. Users should maintain independent backups and verify the selected target before executing an operation.
+5. Third-Party Components
+Third-party components remain subject to their respective
+licenses. Previously validly granted rights remain unaffected.
 
-The software is provided without a guarantee of fitness for a particular purpose, freedom from errors or uninterrupted availability. Use at your own risk, to the extent permitted by applicable law. Mandatory statutory rights, including warranty and liability rights, remain unaffected.
+6. Warranty and Liability
+The software is provided AS IS, without warranty,
+to the extent permitted by applicable law.
+Mandatory statutory rights remain unaffected.
 
-DEUTSCH — NUTZUNGSBEDINGUNGEN
-
-1. Nutzungsrecht
-Der Urheber gestattet die Nutzung offiziell bereitgestellter BlackIce-Core-Programmpakete ausschließlich für persönliche, private und nichtkommerzielle Zwecke.
-
-2. Einschränkungen
-Geschäftliche, gewerbliche und institutionelle Nutzung, Verkauf, Vermietung, Weiterverbreitung der Programmdateien und Veröffentlichung veränderter Fassungen bedürfen der vorherigen ausdrücklichen Zustimmung des Urhebers. Die Weitergabe des offiziellen GitHub-Links ist zulässig.
-
-3. Geschlossener Quellcode
-BlackIce Core ist proprietäre Software. Der Quellcode ist nicht öffentlich verfügbar. Die Veröffentlichung von Dokumentation oder Programmpaketen gewährt keine Rechte am Quellcode und überträgt keine geistigen Eigentumsrechte.
-
-4. Drittanbieterkomponenten
-Für Drittanbieterkomponenten gelten deren jeweilige Lizenzbedingungen. Separat eingeräumte Rechte werden durch diese Lizenz nicht eingeschränkt.
-
-5. Sicherheit und Haftung
-Datenträgeroperationen können unwiederbringlichen Datenverlust verursachen oder ein Betriebssystem unbrauchbar machen. Vor einer Aktion sollten unabhängige Sicherungen erstellt und das ausgewählte Ziel sorgfältig geprüft werden.
-
-Die Software wird ohne Zusicherung einer bestimmten Eignung, Fehlerfreiheit oder ununterbrochenen Verfügbarkeit bereitgestellt. Die Benutzung erfolgt auf eigene Gefahr, soweit gesetzlich zulässig. Zwingende gesetzliche Rechte, einschließlich Gewährleistungs- und Haftungsansprüchen, bleiben unberührt.
+7. Contact
+https://github.com/JeromeX
+https://meerheimatliebe.de

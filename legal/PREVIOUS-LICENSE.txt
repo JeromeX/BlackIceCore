@@ -1,0 +1,40 @@
+BLACKICE CORE — PROPRIETARY SOFTWARE LICENSE
+Copyright © 2026 Malte Speck. All rights reserved.
+
+ENGLISH — TERMS OF USE
+
+1. License grant
+The copyright holder permits the use of officially supplied BlackIce Core application packages exclusively for personal, private and non-commercial purposes.
+
+2. Restrictions
+Business, commercial and institutional use, sale, rental, redistribution of application files and publication of modified versions require the prior express permission of the copyright holder. Sharing the official GitHub repository link is permitted.
+
+3. Closed source
+BlackIce Core is proprietary software. Its source code is not publicly available. Publication of documentation or application packages does not grant a license to the source code or transfer ownership of intellectual property rights.
+
+4. Third-party components
+Third-party components remain subject to their respective license terms. Nothing in this license restricts rights separately granted under those licenses.
+
+5. Safety and liability
+Storage operations may result in permanent data loss or an unusable operating system. Users should maintain independent backups and verify the selected target before executing an operation.
+
+The software is provided without a guarantee of fitness for a particular purpose, freedom from errors or uninterrupted availability. Use at your own risk, to the extent permitted by applicable law. Mandatory statutory rights, including warranty and liability rights, remain unaffected.
+
+DEUTSCH — NUTZUNGSBEDINGUNGEN
+
+1. Nutzungsrecht
+Der Urheber gestattet die Nutzung offiziell bereitgestellter BlackIce-Core-Programmpakete ausschließlich für persönliche, private und nichtkommerzielle Zwecke.
+
+2. Einschränkungen
+Geschäftliche, gewerbliche und institutionelle Nutzung, Verkauf, Vermietung, Weiterverbreitung der Programmdateien und Veröffentlichung veränderter Fassungen bedürfen der vorherigen ausdrücklichen Zustimmung des Urhebers. Die Weitergabe des offiziellen GitHub-Links ist zulässig.
+
+3. Geschlossener Quellcode
+BlackIce Core ist proprietäre Software. Der Quellcode ist nicht öffentlich verfügbar. Die Veröffentlichung von Dokumentation oder Programmpaketen gewährt keine Rechte am Quellcode und überträgt keine geistigen Eigentumsrechte.
+
+4. Drittanbieterkomponenten
+Für Drittanbieterkomponenten gelten deren jeweilige Lizenzbedingungen. Separat eingeräumte Rechte werden durch diese Lizenz nicht eingeschränkt.
+
+5. Sicherheit und Haftung
+Datenträgeroperationen können unwiederbringlichen Datenverlust verursachen oder ein Betriebssystem unbrauchbar machen. Vor einer Aktion sollten unabhängige Sicherungen erstellt und das ausgewählte Ziel sorgfältig geprüft werden.
+
+Die Software wird ohne Zusicherung einer bestimmten Eignung, Fehlerfreiheit oder ununterbrochenen Verfügbarkeit bereitgestellt. Die Benutzung erfolgt auf eigene Gefahr, soweit gesetzlich zulässig. Zwingende gesetzliche Rechte, einschließlich Gewährleistungs- und Haftungsansprüchen, bleiben unberührt.
